@@ -10,8 +10,8 @@ Esta demostración muestra el uso de las funciones básicas de WUIDatepicker.
 
 ## Stack WUI/JS
 
-- WUIIcon - 0.15
-- WUIDatepicker - 0.15
+- WUIIcon - 0.16
+- WUIDatepicker - 0.16
 
 ## Documentación
 
@@ -63,9 +63,9 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.css">
-<script type="text/javascript" src="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.css">
+<script type="text/javascript" src="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.js"></script>
 ```
 
 Código HTML:

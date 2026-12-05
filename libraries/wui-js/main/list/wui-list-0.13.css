@@ -106,6 +106,7 @@ div.wui-list > .row > .strip > .cell.right {
 	justify-content: flex-end;
 }
 
+div.wui-list > .row > .strip > .cell .overflow
 div.wui-list > .row > .strip > .cell .text-overflow {
 	display: -webkit-box;
 	width: 100%;

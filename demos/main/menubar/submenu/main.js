@@ -3,19 +3,19 @@ const init = () => {
 	const menubar = new WUIMenubar({
 		selector: ".wui-menubar.my-menubar",
 		centered: false,
-		separations: true,
+		autoSeparation: true,
 		//compacted: false,
-		//expansive: true,
-		autoClose: false,
-		//hiddenPassiveBorder: false,
-		topOptions: [{
+		//barMode: "collapsed",
+		//submenuMode: "panel",
+		options: [{
 			id: "logo",
 			iconImage: "https://wuijs.dev/images/logo/wuijs-isotype-color.svg",
 			label: "WUI /JS Lib",
 			tooltipable: false,
-			selectable: false
-		}],
-		mainOptions: [{
+			selectable: false,
+			position: "top",
+			mobile: false
+		}, {
 			id: "zones",
 			iconClass: "wui-icon home-fill",
 			label: "Home",
@@ -29,7 +29,7 @@ const init = () => {
 			id: "tools",
 			iconClass: "wui-icon pencil-fill",
 			label: "Tools",
-			buttons: [{
+			options: [{
 				id: "users",
 				iconClass: "wui-icon palette-fill",
 				label: "Colors"
@@ -44,7 +44,16 @@ const init = () => {
 			}, {
 				id: "images",
 				iconClass: "wui-icon image-fill",
-				label: "Images"
+				label: "Images",
+				options: [{
+					id: "photos",
+					iconClass: "wui-icon image-line",
+					label: "Photos"
+				}, {
+					id: "gallery",
+					iconClass: "wui-icon images-line",
+					label: "Gallery"
+				}]
 			}]
 		}, {
 			id: "account",
@@ -57,12 +66,13 @@ const init = () => {
 			iconClass: "wui-icon bell-fill",
 			label: "Notifications",
 			radio: false
-		}],
-		bottomOptions: [{
+		}, {
 			id: "logout",
 			iconClass: "wui-icon logout-line",
 			label: "Logout",
-			selectable: false
+			selectable: false,
+			position: "bottom",
+			mobile: false
 		}],
 		onClick: (id) => {
 			output.textContent = `Click - id button: "${id}"`;

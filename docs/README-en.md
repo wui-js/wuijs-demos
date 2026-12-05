@@ -79,10 +79,10 @@ The WUI/JS Demos demos are available on CodeSandbox.io at the following address 
 	This demo shows the use of WUITooltip's basic functionality.<br><br>
 12.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-modal-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-modal-basic&lang=en)<br>
 	This demo shows the use of WUIModal's basic functionality.<br><br>
-13.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-paging-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-paging-basic&lang=en)<br>
-	This demo shows the use of WUIPaging's submenu functionality.<br><br>
-14.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-slider-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-slider-basic&lang=en)<br>
+13.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-slider-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-slider-basic&lang=en)<br>
 	This demo shows the use of WUISlider's basic functionality.<br><br>
+14.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-paging-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-paging-basic&lang=en)<br>
+	This demo shows the use of WUIPaging's submenu functionality.<br><br>
 15.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-tabs-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-tabs-basic&lang=en)<br>
 	This demo shows the use of WUITabs's basic functionality.<br><br>
 16.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-menubar-submenu&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-menubar-submenu&lang=en)<br>
@@ -96,8 +96,8 @@ The WUI/JS Demos demos are available on CodeSandbox.io at the following address 
 19.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-table-paging&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-table-paging&lang=en)<br>
 	This demo shows the use of WUITable's pagination functionality through HTML buttons.<br>
 	Table data is loaded directly in component creation.<br><br>
-20.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-fillstyle&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-fillstyle&lang=en)<br>
-	This demo shows the use of WUIForm with fill style and native HTML inputs.<br><br>
+20.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-boxstyle&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-boxstyle&lang=en)<br>
+	This demo shows the use of WUIForm with box style and native HTML inputs.<br><br>
 21.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-linestyle&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-linestyle&lang=en)<br>
 	This demo shows the use of WUIForm with line style and native HTML inputs.<br><br>
 22.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-wuiinputs&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-wuiinputs&lang=en)<br>
@@ -120,9 +120,11 @@ The WUI/JS Demos demos are available on CodeSandbox.io at the following address 
 	This demo shows the use of WUIIntensity's basic functionality.<br><br>
 31.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-button-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-button-basic&lang=en)<br>
 	This demo shows the use of WUIButton's basic functionality.<br><br>
-32.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=en)<br>
+32.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-buttonbar-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-buttonbar-basic&lang=en)<br>
+	This demo shows the use of WUIButtonbar's basic functionality.<br><br>
+33.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=en)<br>
 	This demo shows the use of WUICodebox's basic functionality.<br><br>
-33.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=en)<br>
+34.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=en](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=en)<br>
 	This demo shows the use of WUIMarkdown's basic functionality.<br><br>
 
 ## WUI/JS Plugins Lib

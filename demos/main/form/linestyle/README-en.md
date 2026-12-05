@@ -10,8 +10,8 @@ This demo shows the use of WUIForm with line style and native HTML inputs.
 
 ## WUI/JS Stack
 
-- WUIIcon - 0.15
-- WUIForm - 0.16
+- WUIIcon - 0.16
+- WUIForm - 0.17
 
 ## Documentation
 
@@ -53,11 +53,11 @@ nav {
 HTML Head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.css">
-<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.16.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.css">
+<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.17.js"></script>
 ```
 
 HTML code:
@@ -70,12 +70,12 @@ HTML code:
 		<div class="body scroll">
 			<fieldset>
 				<legend>Fieldset</legend>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon text-left-line"></div>
 					<label>Text</label>
 					<input type="text" name="text" value="">
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon list-check-line"></div>
 					<label>Select</label>
 					<select name="select">
@@ -85,37 +85,37 @@ HTML code:
 						<option value="value3">value 3</option>
 					</select>
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon calendar-line"></div>
 					<label>Date</label>
 					<input type="date" name="date" value="">
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon time-line"></div>
 					<label>Time</label>
 					<input type="time" name="time" value="">
 				</div>
-				<div class="field icon-left autosize">
+				<div class="field lefticon autosize">
 					<div class="icon wui-icon text-paragraph-line"></div>
 					<label for="wuiTextarea">Text area</label>
 					<textarea name="textarea"></textarea>
 				</div>
-				<div class="field icon-left inline noborder">
+				<div class="field lefticon inline noborder">
 					<div class="icon wui-icon palette-line"></div>
 					<label>Color</label>
 					<input type="color" name="color" value="">
 				</div>
-				<div class="field icon-left noborder">
+				<div class="field lefticon noborder">
 					<div class="icon wui-icon thermometer-half-line"></div>
 					<label>Range</label>
 					<input type="range" name="range" value="">
 				</div>
-				<div class="field icon-left inline noborder">
+				<div class="field lefticon inline noborder">
 					<div class="icon wui-icon check-line"></div>
 					<label for="checkbox" class="pointer">Checkbox</label>
 					<input id="checkbox" type="checkbox" name="checkbox" value="1">
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon chat-left-text-line"></div>
 					<label>Data</label>
 					<data class="name" value="data">data</data>

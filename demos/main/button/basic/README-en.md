@@ -10,8 +10,8 @@ This demo shows the use of WUIButton's basic functionality.
 
 ## WUI/JS Stack
 
-- WUIIcon - 0.15
-- WUIButton - 0.17
+- WUIIcon - 0.16
+- WUIButton - 0.18
 
 ## Documentation
 
@@ -58,11 +58,11 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.17.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.17.css">
-<script type="text/javascript" src="/libraries/wui-js/main/button/wui-button-0.17.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.18.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.18.css">
+<script type="text/javascript" src="/libraries/wui-js/main/button/wui-button-0.18.js"></script>
 ```
 
 HTML code:
@@ -72,6 +72,7 @@ HTML code:
 	<button class="wui-button my-button button1"></button>
 	<button class="wui-button my-button button2"></button>
 	<button class="wui-button my-button button3"></button>
+	<button class="wui-button my-button button4"></button>
 	<div class="output"></div>
 </nav>
 ```
@@ -122,9 +123,17 @@ const init = () => {
 			output.textContent = "Click button 3";
 		}
 	});
+	const button4 = new WUIButton({
+		selector: ".wui-button.button4",
+		text: "button 4",
+		onClick: () => {
+			output.textContent = "Click button 4";
+		}
+	});
 	button1.init();
 	button2.init();
 	button3.init();
+	button4.init();
 }
 
 window.addEventListener("DOMContentLoaded", init);

@@ -33,13 +33,24 @@ class WUIPluginFormHttp {
 		});
 	}
 
+	static #serializeForm(form) {
+		const formData = form.getFormData();
+		const data = {};
+		new Set(formData.keys()).forEach(name => {
+			const input = form.getInput(name);
+			const values = formData.getAll(name);
+			data[name] = input instanceof HTMLSelectElement && input.multiple ? values : values.at(-1);
+		});
+		return data;
+	}
+
 	static async submitJson(form, options) {
 		const url = options.url;
 		const token = options.token;
 		options.method = "POST";
 		options.headers ??= {};
 		options.headers["Content-Type"] = "application/json";
-		options.body = JSON.stringify(Object.fromEntries(form.getFormData()));
+		options.body = JSON.stringify(WUIPluginFormHttp.#serializeForm(form));
 		if (typeof (token) === "string") {
 			options.headers["Authorization"] = `Bearer ${token}`;
 		}

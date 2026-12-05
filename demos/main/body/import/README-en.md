@@ -10,7 +10,7 @@ This demo shows the use of WUIBody's import functionality.
 
 ## WUI/JS Stack
 
-- WUIBody - 0.11
+- WUIBody - 0.12
 
 ## Documentation
 
@@ -86,7 +86,7 @@ body {
 HTML head:
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/body/wui-body-0.11.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/body/wui-body-0.12.js"></script>
 ```
 
 HTML code:

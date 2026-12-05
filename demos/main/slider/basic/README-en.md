@@ -10,7 +10,7 @@ This demo shows the use of WUISlider's basic functionality.
 
 ## WUI/JS Stack
 
-- WUISlider - 0.11
+- WUISlider - 0.12
 
 ## Documentation
 
@@ -85,9 +85,9 @@ nav {
 HTML Header:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.11.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.11.css">
-<script type="text/javascript" src="/libraries/wui-js/main/slider/wui-slider-0.11.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.12.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.12.css">
+<script type="text/javascript" src="/libraries/wui-js/main/slider/wui-slider-0.12.js"></script>
 ```
 
 HTML Code:

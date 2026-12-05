@@ -10,7 +10,7 @@ This demo shows the use of WUIFormat for number, string and date formatting.
 
 ## WUI/JS Stack
 
-- WUIFormat - 0.8
+- WUIFormat - 0.9
 
 ## Documentation
 
@@ -40,7 +40,7 @@ CSS Code:
 HTML head:
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.8.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.9.js"></script>
 ```
 
 HTML code:

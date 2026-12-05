@@ -10,7 +10,7 @@ Esta demostración muestra el uso de las funciones básicas de WUIIntensity.
 
 ## Stack WUI/JS
 
-- WUIIntensity - 0.8
+- WUIIntensity - 0.9
 
 ## Documentación
 
@@ -55,9 +55,9 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.8.css">
-<script type="text/javascript" src="/libraries/wui-js/main/intensity/wui-intensity-0.8.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.9.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.9.css">
+<script type="text/javascript" src="/libraries/wui-js/main/intensity/wui-intensity-0.9.js"></script>
 ```
 
 Código HTML:

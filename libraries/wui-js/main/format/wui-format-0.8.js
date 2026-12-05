@@ -265,18 +265,19 @@ class WUIFormat {
 			return (1 * number).wuiToModule23(map) === control;
 		}
 		String.prototype.wuiValidateTin = function (countryCode) {
-			const value = this.trim().toUpperCase();
+			const value = this.replace(/\./g, "").trim().toUpperCase();
 			switch (countryCode) {
 				case "CL": // RUN/RUT
-					return value.replace(/\./g, "").wuiValidateModule11("K");
+					if (!/^\d+-[\dK]$/.test(value)) return false;
+					return value.wuiValidateModule11("K");
 				case "PY": // RUC
-					return value.replace(/\./g, "").wuiValidateModule11("0");
+					return value.wuiValidateModule11("0");
 				case "ES": // DNI/NIE
 					if (!/^[0-9XYZ][0-9]{7}[A-Z]$/.test(value)) return false;
 					return value
-						.replace(/^X/, '0')
-						.replace(/^Y/, '1')
-						.replace(/^Z/, '2')
+						.replace(/^X/, "0")
+						.replace(/^Y/, "1")
+						.replace(/^Z/, "2")
 						.wuiValidateModule23("TRWAGMYFPDXBNJZSQVHLCKET");
 				default:
 					return false;

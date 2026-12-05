@@ -96,7 +96,7 @@ class WUISelectpicker {
 					const activeOptions = active.getBox().querySelector(".options");
 					const focusOption = activeOptions.querySelector(".option.focus");
 					if (keys.up || keys.down) {
-						const options = Array.from(activeOptions.querySelectorAll(".option")).filter(option => !option.classList.contains("hidden"));
+						const options = Array.from(activeOptions.querySelectorAll(".option")).filter(option => !option.classList.contains("hidden") && !option.classList.contains("disabled"));
 						const focusIndex = options.indexOf(focusOption);
 						const nextIndex =
 							options.length === 0 ? (null
@@ -771,6 +771,9 @@ class WUISelectpicker {
 			if (typeof (opt.enabled) === "boolean") {
 				option.disabled = !opt.enabled;
 			}
+			if (typeof (opt.hidden) === "boolean") {
+				option.hidden = opt.hidden;
+			}
 			if (typeof (opt.iconClass) === "string" && opt.iconClass !== "") {
 				option.dataset.iconClass = opt.iconClass;
 			}
@@ -813,9 +816,16 @@ class WUISelectpicker {
 			});
 			option.appendChild(icon);
 			option.appendChild(text);
-			option.addEventListener("mouseover", () => { option.classList.add("focus"); });
+			option.addEventListener("mouseover", () => {
+				if (!option.classList.contains("disabled")) {
+					option.classList.add("focus");
+				}
+			});
 			option.addEventListener("mouseout", () => { option.classList.remove("focus"); });
 			option.addEventListener("click", () => {
+				if (option.classList.contains("disabled")) {
+					return;
+				}
 				const isCurrentlySelected = option.classList.contains("selected");
 				if (this.required && isCurrentlySelected) {
 					if (!this.multiple) return;
@@ -946,7 +956,7 @@ class WUISelectpicker {
 	}
 
 	close(value = this.value) {
-		const { opener, overlay, box, options } = this.#htmlElements;
+		const { input, opener, overlay, box, options } = this.#htmlElements;
 		if ((this.hidden || opener instanceof HTMLDivElement) && overlay instanceof HTMLDivElement && box instanceof HTMLDivElement) {
 			if (!this.hidden) {
 				opener.style.maskImage = this.#getSrcIcon("opener-open");
@@ -955,7 +965,7 @@ class WUISelectpicker {
 			overlay.style.zIndex = 100;
 			box.classList.add("hidden");
 			options.querySelectorAll(".option").forEach((option, i) => {
-				option.classList.toggle("hidden", !!this.options[i]?.hidden);
+				option.classList.toggle("hidden", !!input.options[i]?.hidden);
 			});
 			if (typeof (this.onClose) === "function") {
 				this.onClose(value);

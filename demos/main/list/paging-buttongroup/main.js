@@ -9,8 +9,6 @@ const init = () => {
 		selector: ".wui-list.my-list",
 		paging: 5,
 		columns: [{
-			width: 10
-		}, {
 			width: 60,
 			align: "center"
 		}, {
@@ -20,18 +18,18 @@ const init = () => {
 			align: "center"
 		}],
 		rows: [{
-			id: "row1", data: ["", "A 1", "B 1", "C 1"]}, {
-			id: "row2", data: ["", "A 2", "B 2", "C 2"], enabled: false}, {
-			id: "row3", data: ["", "A 3", "B 3", "C 3"]}, {
-			id: "row4", data: ["", "A 4", "B 4", "C 4"]}, {
-			id: "row5", data: ["", "A 5", "B 5", "C 5"]}, {
-			id: "row6", data: ["", "A 6", "B 6", "C 6"]}, {
-			id: "row7", data: ["", "A 7", "B 7", "C 7"]}, {
-			id: "row8", data: ["", "A 8", "B 8", "C 8"]}, {
-			id: "row9", data: ["", "A 9", "B 9", "C 9"]}, {
-			id: "row10", data: ["", "A 10", "B 10", "C 10"]}, {
-			id: "row11", data: ["", "A 11", "B 11", "C 11"]}, {
-			id: "row12", data: ["", "A 12", "B 12", "C 12"]
+			id: "row1", data: ["A 1", "B 1", "C 1"]}, {
+			id: "row2", data: ["A 2", "B 2", "C 2"], enabled: false}, {
+			id: "row3", data: ["A 3", "B 3", "C 3"]}, {
+			id: "row4", data: ["A 4", "B 4", "C 4"]}, {
+			id: "row5", data: ["A 5", "B 5", "C 5"]}, {
+			id: "row6", data: ["A 6", "B 6", "C 6"]}, {
+			id: "row7", data: ["A 7", "B 7", "C 7"]}, {
+			id: "row8", data: ["A 8", "B 8", "C 8"]}, {
+			id: "row9", data: ["A 9", "B 9", "C 9"]}, {
+			id: "row10", data: ["A 10", "B 10", "C 10"]}, {
+			id: "row11", data: ["A 11", "B 11", "C 11"]}, {
+			id: "row12", data: ["A 12", "B 12", "C 12"]
 		}],
 		buttons: [{
 			iconClass: "wui-icon pencil-fill",

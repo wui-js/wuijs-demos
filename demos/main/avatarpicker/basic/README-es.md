@@ -10,7 +10,7 @@ Esta demostración muestra el uso de las funciones básicas de WUIAvatarpicker.
 
 ## Stack WUI/JS
 
-- WUIAvatarpicker - 0.3
+- WUIAvatarpicker - 0.4
 
 ## Documentación
 
@@ -54,9 +54,9 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.3.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.3.css">
-<script type="text/javascript" src="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.3.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.4.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.4.css">
+<script type="text/javascript" src="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.4.js"></script>
 ```
 
 Código HTML:

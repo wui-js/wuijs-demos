@@ -8,10 +8,12 @@
 
 Esta demostración muestra el uso de la funcionalidad de submenú de WUIMenubar.
 
+Las subopciones con hijos se despliegan como grupos colapsables. Con `submenuMode: "inner"`, en escritorio los grupos se muestran en la barra.
+
 ## Stack WUI/JS
 
-- WUIIcon - 0.15
-- WUIMenubar - 0.11
+- WUIIcon - 0.16
+- WUIMenubar - 0.12
 
 ## Documentación
 
@@ -63,11 +65,11 @@ body {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.11.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.11.css">
-<script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.11.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.12.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.12.css">
+<script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.12.js"></script>
 ```
 
 Cuerpo HTML:
@@ -85,28 +87,33 @@ const init = () => {
 	const menubar = new WUIMenubar({
 		selector: ".wui-menubar.my-menubar",
 		centered: false,
-		separations: true,
+		autoSeparation: true,
 		//compacted: false,
-		//expansive: true,
-		autoClose: false,
-		//hiddenPassiveBorder: false,
-		topOptions: [{
+		//barMode: "collapsed",
+		//submenuMode: "panel",
+		options: [{
 			id: "logo",
-			iconImage: "https://wuijs.dev/Images/Logo/wuijs-isotype-color.svg",
+			iconImage: "https://wuijs.dev/images/logo/wuijs-isotype-color.svg",
 			label: "WUI /JS Lib",
 			tooltipable: false,
-			selectable: false
-		}],
-		mainOptions: [{
-			id: "home",
+			selectable: false,
+			position: "top",
+			mobile: false
+		}, {
+			id: "zones",
 			iconClass: "wui-icon home-fill",
 			label: "Inicio",
 			selected: true
 		}, {
+			id: "settings",
+			iconClass: "wui-icon gear-fill",
+			label: "Configuración",
+			selectable: false
+		}, {
 			id: "tools",
 			iconClass: "wui-icon pencil-fill",
 			label: "Herramientas",
-			buttons: [{
+			options: [{
 				id: "users",
 				iconClass: "wui-icon palette-fill",
 				label: "Colores"
@@ -121,13 +128,17 @@ const init = () => {
 			}, {
 				id: "images",
 				iconClass: "wui-icon image-fill",
-				label: "Imágenes"
+				label: "Imágenes",
+				options: [{
+					id: "photos",
+					iconClass: "wui-icon image-line",
+					label: "Fotos"
+				}, {
+					id: "gallery",
+					iconClass: "wui-icon images-line",
+					label: "Galería"
+				}]
 			}]
-		}, {
-			id: "settings",
-			iconClass: "wui-icon gear-fill",
-			label: "Configuración",
-			selectable: false
 		}, {
 			id: "account",
 			iconClass: "wui-icon person-circle-fill",
@@ -139,12 +150,13 @@ const init = () => {
 			iconClass: "wui-icon bell-fill",
 			label: "Notificaciones",
 			radio: false
-		}],
-		bottomOptions: [{
+		}, {
 			id: "logout",
 			iconClass: "wui-icon logout-line",
 			label: "Cerrar sesión",
-			selectable: false
+			selectable: false,
+			position: "bottom",
+			mobile: false
 		}],
 		onClick: (id) => {
 			output.textContent = `Clic - id botón: "${id}"`;

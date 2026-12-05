@@ -8,10 +8,12 @@
 
 This demo shows the use of WUIMenubar's submenu functionality.
 
+Sub-options with children are displayed as collapsible groups. With `submenuMode: "inner"`, on desktop the groups are shown inside the bar.
+
 ## WUI/JS Stack
 
-- WUIIcon - 0.15
-- WUIMenubar - 0.11
+- WUIIcon - 0.16
+- WUIMenubar - 0.12
 
 ## Documentation
 
@@ -63,11 +65,11 @@ body {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.11.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.11.css">
-<script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.11.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.12.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.12.css">
+<script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.12.js"></script>
 ```
 
 HTML code:
@@ -85,19 +87,19 @@ const init = () => {
 	const menubar = new WUIMenubar({
 		selector: ".wui-menubar.my-menubar",
 		centered: false,
-		separations: true,
+		autoSeparation: true,
 		//compacted: false,
-		//expansive: true,
-		autoClose: false,
-		//hiddenPassiveBorder: false,
-		topOptions: [{
+		//barMode: "collapsed",
+		//submenuMode: "panel",
+		options: [{
 			id: "logo",
-			iconImage: "https://wuijs.dev/Images/Logo/wuijs-isotype-color.svg",
+			iconImage: "https://wuijs.dev/images/logo/wuijs-isotype-color.svg",
 			label: "WUI /JS Lib",
 			tooltipable: false,
-			selectable: false
-		}],
-		mainOptions: [{
+			selectable: false,
+			position: "top",
+			mobile: false
+		}, {
 			id: "zones",
 			iconClass: "wui-icon home-fill",
 			label: "Home",
@@ -111,7 +113,7 @@ const init = () => {
 			id: "tools",
 			iconClass: "wui-icon pencil-fill",
 			label: "Tools",
-			buttons: [{
+			options: [{
 				id: "users",
 				iconClass: "wui-icon palette-fill",
 				label: "Colors"
@@ -126,7 +128,16 @@ const init = () => {
 			}, {
 				id: "images",
 				iconClass: "wui-icon image-fill",
-				label: "Images"
+				label: "Images",
+				options: [{
+					id: "photos",
+					iconClass: "wui-icon image-line",
+					label: "Photos"
+				}, {
+					id: "gallery",
+					iconClass: "wui-icon images-line",
+					label: "Gallery"
+				}]
 			}]
 		}, {
 			id: "account",
@@ -139,12 +150,13 @@ const init = () => {
 			iconClass: "wui-icon bell-fill",
 			label: "Notifications",
 			radio: false
-		}],
-		bottomOptions: [{
+		}, {
 			id: "logout",
 			iconClass: "wui-icon logout-line",
 			label: "Logout",
-			selectable: false
+			selectable: false,
+			position: "bottom",
+			mobile: false
 		}],
 		onClick: (id) => {
 			output.textContent = `Click - id button: "${id}"`;

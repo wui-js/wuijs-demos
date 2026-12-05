@@ -10,8 +10,8 @@ Esta demostración muestra el uso de las funciones básicas de WUITabs.
 
 ## Stack WUI/JS
 
-- WUIIcon - 0.15
-- WUITabs - 0.8
+- WUIIcon - 0.16
+- WUITabs - 0.9
 
 ## Documentación
 
@@ -69,11 +69,11 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.8.css">
-<script type="text/javascript" src="/libraries/wui-js/main/tabs/wui-tabs-0.8.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.9.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.9.css">
+<script type="text/javascript" src="/libraries/wui-js/main/tabs/wui-tabs-0.9.js"></script>
 ```
 
 Código HTML:
@@ -110,7 +110,8 @@ Código JS:
 const init = () => {
 	const tabs = new WUITabs({
 		selector: ".wui-tabs.my-tabs",
-		//layout: "top",
+		//tabsLayout: "topbar",
+		//tabsStyle: "join",
 		//index: 0
 	});
 	tabs.init();

@@ -6,19 +6,19 @@
 
 ## Descripción
 
-Esta demostración muestra el uso de WUIForm con estilo relleno y componentes de inputs WUI.
+Esta demostración muestra el uso de WUIForm con estilo caja y componentes de inputs WUI.
 
 ## Stack WUI/JS
 
-- WUIIcon - 0.15
-- WUIForm - 0.16
+- WUIIcon - 0.16
+- WUIForm - 0.17
 - WUISelectpicker - 0.16
-- WUIDatepicker - 0.15
+- WUIDatepicker - 0.16
 - WUITimepicker - 0.14
-- WUIColorpicker - 0.15
+- WUIColorpicker - 0.16
 - WUISwitch - 0.11
-- WUIIntensity - 0.8
-- WUIButton - 0.17
+- WUIIntensity - 0.9
+- WUIButton - 0.18
 
 ## Documentación
 
@@ -61,32 +61,32 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/form/wui-form-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/form/wui-form-0.16.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/form/wui-form-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/form/wui-form-0.17.css">
 <link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.root.css">
 <link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/datepicker/wui-datepicker-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/datepicker/wui-datepicker-0.15.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/datepicker/wui-datepicker-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/datepicker/wui-datepicker-0.16.css">
 <link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/timepicker/wui-timepicker-0.14.root.css">
 <link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/timepicker/wui-timepicker-0.14.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/colorpicker/wui-colorpicker-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/colorpicker/wui-colorpicker-0.16.css">
 <link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/switch/wui-switch-0.11.root.css">
 <link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/switch/wui-switch-0.11.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/intensity/wui-intensity-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/intensity/wui-intensity-0.8.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/button/wui-button-0.17.root.css">
-<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/button/wui-button-0.17.css">
-<script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/form/wui-form-0.16.js"></script>
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/intensity/wui-intensity-0.9.root.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/intensity/wui-intensity-0.9.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/button/wui-button-0.18.root.css">
+<link type="text/css" rel="stylesheet" href="https://wuijs.dev/libraries/wui-js/main/button/wui-button-0.18.css">
+<script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/form/wui-form-0.17.js"></script>
 <script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.js"></script>
-<script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/datepicker/wui-datepicker-0.15.js"></script>
+<script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/datepicker/wui-datepicker-0.16.js"></script>
 <script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/timepicker/wui-timepicker-0.14.js"></script>
-<script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.js"></script>
+<script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/colorpicker/wui-colorpicker-0.16.js"></script>
 <script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/switch/wui-switch-0.11.js"></script>
-<script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/intensity/wui-intensity-0.8.js"></script>
-<script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/button/wui-button-0.17.js"></script>
+<script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/intensity/wui-intensity-0.9.js"></script>
+<script type="text/javascript" src="https://wuijs.dev/libraries/wui-js/main/button/wui-button-0.18.js"></script>
 ```
 
 Código HTML:
@@ -99,7 +99,7 @@ Código HTML:
 		<div class="body scroll">
 			<fieldset>
 				<legend>Fieldset</legend>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon list-check-line"></div>
 					<label>Selectpicker</label>
 					<div class="wui-selectpicker my-selectpicker">
@@ -111,27 +111,27 @@ Código HTML:
 						</select>
 					</div>
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon calendar-line"></div>
 					<label>Datepicker</label>
 					<div class="wui-datepicker my-datepicker"><input type="date" name="date" value=""></div>
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon time-line"></div>
 					<label>Timepicker</label>
 					<div class="wui-timepicker my-timepicker"><input type="time" name="time" value=""></div>
 				</div>
-				<div class="field icon-left inline noborder">
+				<div class="field lefticon inline noborder">
 					<div class="icon wui-icon palette-line"></div>
 					<label>Color</label>
 					<div class="wui-colorpicker my-colorpicker"><input type="color" name="color" value=""></div>
 				</div>
-				<div class="field icon-left inline noborder">
+				<div class="field lefticon inline noborder">
 					<div class="icon wui-icon clipboard-check-line"></div>
 					<label for="checkbox" class="pointer">Switch</label>
 					<div class="wui-switch my-switch"><input id="checkbox" type="checkbox" name="checkbox" value="1"></div>
 				</div>
-				<div class="field icon-left inline noborder">
+				<div class="field lefticon inline noborder">
 					<div class="icon wui-icon thermometer-half-line"></div>
 					<label for="intensity" class="pointer">Intensity</label>
 					<div class="wui-intensity my-intensity"><input id="intensity" type="range" name="intensity" value="1"></div>

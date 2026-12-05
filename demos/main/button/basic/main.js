@@ -41,9 +41,17 @@ const init = () => {
 			output.textContent = "Click button 3";
 		}
 	});
+	const button4 = new WUIButton({
+		selector: ".wui-button.button4",
+		text: "button 4",
+		onClick: () => {
+			output.textContent = "Click button 4";
+		}
+	});
 	button1.init();
 	button2.init();
 	button3.init();
+	button4.init();
 }
 
 window.addEventListener("DOMContentLoaded", init);
