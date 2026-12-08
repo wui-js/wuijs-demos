@@ -10,7 +10,7 @@ Esta demostración muestra el uso básico de WUIIcon.
 
 ## Stack WUI/JS
 
-- WUIIcon - 0.16
+- WUIIcon - 0.17
 
 ## Documentación
 
@@ -72,9 +72,9 @@ nav button {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
-<script type="text/javascript" src="/libraries/wui-js/main/icon/wui-icon-0.16.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.css">
+<script type="text/javascript" src="/libraries/wui-js/main/icon/wui-icon-0.17.js"></script>
 ```
 
 Código HTML:

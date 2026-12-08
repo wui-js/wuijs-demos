@@ -12,7 +12,7 @@ Los datos de la lista se cargan directamente durante la creación del componente
 
 ## Stack WUI/JS
 
-- WUIIcon - 0.16
+- WUIIcon - 0.17
 - WUIList - 0.14
 
 ## Documentación
@@ -92,8 +92,8 @@ footer {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.css">
 <link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.14.root.css">
 <link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.14.css">
 <script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.14.js"></script>

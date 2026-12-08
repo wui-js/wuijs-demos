@@ -1,14 +1,14 @@
 /*
- * @file wui-icon-0.16.js
+ * @file wui-icon-0.17.js
  * @class WUIIcon
- * @version 0.16
+ * @version 0.17
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUIIcon {
 
-	static version = "0.16";
+	static version = "0.17";
 
 	static getNames() {
 		const names = new Set();

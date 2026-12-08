@@ -1,14 +1,14 @@
 /*
- * @file wui-datepicker-0.15.js
+ * @file wui-datepicker-0.16.js
  * @class WUIDatepicker
- * @version 0.15
+ * @version 0.16
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUIDatepicker {
 
-	static version = "0.15";
+	static version = "0.16";
 	static #defaults = {
 		selector: ".wui-datepicker",
 		locale: "en-US",
@@ -714,7 +714,7 @@ class WUIDatepicker {
 	}
 
 	#printMonths() {
-		const { box, periodText, periodIcon, months, week, days, period } = this.#htmlElements;
+		const { box, periodText, periodIcon, months, week, days } = this.#htmlElements;
 		if (box instanceof HTMLDivElement && periodText instanceof HTMLDivElement && periodIcon instanceof HTMLDivElement && months instanceof HTMLDivElement && week instanceof HTMLDivElement && days instanceof HTMLDivElement) {
 			const year = this.#targetDate.getFullYear();
 			const month = this.#targetDate.getMonth() + 1;
@@ -752,22 +752,8 @@ class WUIDatepicker {
 					option.dataset.month = optionMonth;
 					option.textContent = this.monthsNames[m - 1].substring(0, 3);
 					option.addEventListener("click", () => {
-						const selected = !Boolean(option.classList.contains("selected"));
-						const targetValue = optionValue;
-						const targetDate = new Date(targetValue + "T00:00:00");
-						const value = selected ? targetValue : "";
-						const date = selected ? targetDate : null;
-						months.querySelectorAll("div").forEach(div => {
-							if (typeof (div.dataset.value) !== "undefined" && div.dataset.value !== targetValue) {
-								div.classList.remove("selected");
-							}
-						});
-						option.classList.toggle("selected");
-						this.#targetValue = targetValue;
-						this.#targetDate = date;
-						period.innerHTML = this.monthsNames[option.dataset.month - 1] + " " + option.dataset.year + " <div class='icon up'></div>";
-						this.#setValue(value);
-						this.#refreshView();
+						this.#selectOption(months, option);
+						periodText.textContent = this.monthsNames[optionMonth - 1] + " " + optionYear;
 					});
 					cell.appendChild(option);
 					m++;
@@ -822,23 +808,7 @@ class WUIDatepicker {
 					}
 					option.dataset.value = optionValue;
 					option.textContent = d;
-					option.addEventListener("click", () => {
-						const selected = !Boolean(option.classList.contains("selected"));
-						const targetValue = optionValue;
-						const targetDate = new Date(targetValue + "T00:00:00");
-						const value = selected ? targetValue : "";
-						const date = selected ? targetDate : null;
-						days.querySelectorAll("div").forEach(div => {
-							if (typeof (div.dataset.value) !== "undefined" && div.dataset.value !== targetValue) {
-								div.classList.remove("selected");
-							}
-						});
-						option.classList.toggle("selected");
-						this.#targetValue = targetValue;
-						this.#targetDate = date;
-						this.#setValue(value);
-						this.#refreshView();
-					});
+					option.addEventListener("click", () => { this.#selectOption(days, option); });
 					cell.appendChild(option);
 					if (i + 1 === 7 * 5 && d < lasmday) {
 						rows++;
@@ -848,6 +818,21 @@ class WUIDatepicker {
 				days.appendChild(cell);
 			}
 		}
+	}
+
+	#selectOption(container, option) {
+		const targetValue = option.dataset.value;
+		const selected = !option.classList.contains("selected");
+		container.querySelectorAll("div").forEach(div => {
+			if (typeof (div.dataset.value) !== "undefined" && div.dataset.value !== targetValue) {
+				div.classList.remove("selected");
+			}
+		});
+		option.classList.toggle("selected");
+		this.#targetValue = targetValue;
+		this.#targetDate = new Date(targetValue + "T00:00:00");
+		this.#setValue(selected ? targetValue : "");
+		this.#refreshView();
 	}
 
 	open() {

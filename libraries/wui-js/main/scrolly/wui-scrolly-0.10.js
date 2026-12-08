@@ -170,6 +170,22 @@ class WUIScrolly {
 		}
 	}
 
+	#getSectionHeight(section) {
+		let height = section.height;
+		if (typeof (section.height) === "string") {
+			if (section.height.match(/^\d+$/)) {
+				height = parseInt(section.height);
+			} else if (section.height.match(/^\d+%$/)) {
+				height = this.#screenHeight * parseInt(section.height.replace("%", "")) / 100;
+			} else if (section.height === "auto") {
+				height = section._element.clientHeight || section._element.innerHeight;
+			}
+		} else if (typeof (section.height) === "undefined") {
+			height = section._element.clientHeight || section._element.innerHeight;
+		}
+		return height;
+	}
+
 	#rafThrottle(fn) {
 		let frame;
 		return (...params) => {
@@ -226,18 +242,7 @@ class WUIScrolly {
 						this.#properties.sceneProgress = 0;
 						for (i = 0; i < this.sections.length; i++) {
 							const section = this.sections[i];
-							let height = section.height;
-							if (typeof (section.height) === "string") {
-								if (section.height.match(/^\d+$/)) {
-									height = parseInt(section.height);
-								} else if (section.height.match(/^\d+%$/)) {
-									height = this.#screenHeight * parseInt(section.height.replace("%", "")) / 100;
-								} else if (section.height === "auto") {
-									height = section._element.clientHeight || section._element.innerHeight;
-								}
-							} else if (typeof (section.height) === "undefined") {
-								height = section._element.clientHeight || section._element.innerHeight;
-							}
+							const height = this.#getSectionHeight(section);
 							if (this.scrollY >= h && this.scrollY < h + height - this.#screenHeight) {
 								if (!section._element.classList.contains("static")) {
 									section._scene.classList.add("fixed");
@@ -413,19 +418,7 @@ class WUIScrolly {
 					prepareAnimation(i);
 					return false;
 				} else {
-					let height = section.height;
-					if (typeof (section.height) === "string") {
-						if (section.height.match(/^\d+$/)) {
-							height = parseInt(section.height);
-						} else if (section.height.match(/^\d+%$/)) {
-							height = this.#screenHeight * parseInt(section.height.replace("%", "")) / 100;
-						} else if (section.height === "auto") {
-							height = section._element.clientHeight || section._element.innerHeight;
-						}
-					} else if (typeof (section.height) === "undefined") {
-						height = section._element.clientHeight || section._element.innerHeight;
-					}
-					top += height;
+					top += this.#getSectionHeight(section);
 					return true;
 				}
 			});

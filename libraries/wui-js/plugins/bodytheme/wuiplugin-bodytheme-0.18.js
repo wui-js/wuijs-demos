@@ -1,14 +1,14 @@
 /*
- * @file wuiplugin-bodytheme-0.17.js
+ * @file wuiplugin-bodytheme-0.18.js
  * @class WUIPluginBodyTheme
- * @version 0.17
+ * @version 0.18
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUIPluginBodyTheme {
 
-	static version = "0.17";
+	static version = "0.18";
 	static #privates = new WeakMap();
 
 	static #getPrivate(body) {

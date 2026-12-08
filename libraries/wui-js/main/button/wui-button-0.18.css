@@ -14,6 +14,9 @@ button.wui-button * {
 
 button.wui-button {
 	--button-transition: border-color .2s, background-color .2s, color .2s;
+	--button-icon-size: 24px;
+	--button-icon-float-padding: 15px;
+	--button-icon-float-gap: 5px;
 	position: relative;
 	display: flex;
 	min-width: var(--wui-button-default-minwidth);
@@ -308,8 +311,8 @@ button.wui-button.join:not(.hidden):disabled:has(~ button.wui-button.join:not(.h
 /* wui-icon */
 
 button.wui-button > .wui-icon {
-	width: 24px;
-	height: 24px;
+	width: var(--button-icon-size);
+	height: var(--button-icon-size);
 	opacity: 1;
 }
 
@@ -385,7 +388,36 @@ button.wui-button > .wui-icon.float-right {
 	right: var(--wui-button-icon-float-horizontalpadding);
 }
 
+@media screen and (min-width: 768px) {
+
+	button.wui-button:has(> .wui-icon:is(.float-left, .float-right):not(.hidden)) {
+		padding-left: var(--button-icon-float-padding);
+		padding-right: var(--button-icon-float-padding);
+	}
+
+	button.wui-button:has(> .wui-icon.float-left:not(.hidden)) {
+		padding-left: calc(var(--wui-button-icon-float-horizontalpadding) + var(--button-icon-size) + var(--button-icon-float-gap));
+	}
+
+	button.wui-button:has(> .wui-icon.float-right:not(.hidden)) {
+		padding-right: calc(var(--wui-button-icon-float-horizontalpadding) + var(--button-icon-size) + var(--button-icon-float-gap));
+	}
+}
+
 @media screen and (max-width: 767px) {
+
+	button.wui-button:has(> .wui-icon:is(.float-left, .float-right):not(.hidden, .mobile-disabled)) {
+		padding-left: var(--button-icon-float-padding);
+		padding-right: var(--button-icon-float-padding);
+	}
+
+	button.wui-button:has(> .wui-icon.float-left:not(.hidden, .mobile-disabled)) {
+		padding-left: calc(var(--wui-button-mobile-icon-float-horizontalpadding) + var(--button-icon-size) + var(--button-icon-float-gap));
+	}
+
+	button.wui-button:has(> .wui-icon.float-right:not(.hidden, .mobile-disabled)) {
+		padding-right: calc(var(--wui-button-mobile-icon-float-horizontalpadding) + var(--button-icon-size) + var(--button-icon-float-gap));
+	}
 
 	button.wui-button > .wui-icon:is(.float-left, .float-right).mobile-disabled {
 		position: static;

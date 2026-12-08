@@ -12,7 +12,7 @@ Este demo muestra el uso de los temas predefinidos personalizados de WUIPluginBo
 
 - WUIBody - 0.12
 - WUISwitch - 0.11
-- WUIPluginBodyTheme - 0.17
+- WUIPluginBodyTheme - 0.18
 
 ## Documentación
 
@@ -65,12 +65,12 @@ Cabecera HTML:
 
 ```html
 <link type="text/css" rel="stylesheet" href="./libraries/wui-js/main/switch/wui-switch-0.11.css">
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/plugins/bodytheme/wuiplugin-bodytheme-0.17.css">
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/plugins/bodytheme/default/settings-0.17.css">
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/plugins/bodytheme/wuiplugin-bodytheme-0.18.css">
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/plugins/bodytheme/default/settings-0.18.css">
 <link type="text/css" rel="stylesheet" href="./wui.css">
 <script type="text/javascript" src="./libraries/wui-js/main/body/wui-body-0.12.js"></script>
 <script type="text/javascript" src="./libraries/wui-js/main/switch/wui-switch-0.11.js"></script>
-<script type="text/javascript" src="./libraries/wui-js/plugins/bodytheme/wuiplugin-bodytheme-0.17.js"></script>
+<script type="text/javascript" src="./libraries/wui-js/plugins/bodytheme/wuiplugin-bodytheme-0.18.js"></script>
 ```
 
 Código HTML:

@@ -1,15 +1,17 @@
 /*
- * @file wuiplugin-formvalidation-0.4.js
+ * @file wuiplugin-formvalidation-0.5.js
  * @class WUIPluginFormValidation
- * @version 0.4
+ * @version 0.5
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUIPluginFormValidation {
 
-	static version = "0.4";
+	static version = "0.5";
 	static #privates = new WeakMap();
+
+	static #componentSelector = ".wui-selectpicker, .wui-datepicker, .wui-timepicker, .wui-colorpicker, .wui-switch, .wui-intensity";
 
 	static #escapeRegExp(str) {
 		return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -34,6 +36,7 @@ class WUIPluginFormValidation {
 					store.api = {
 						getNames: () => WUIPluginFormValidation.getNames(form),
 						getValues: () => WUIPluginFormValidation.getValues(form),
+						sort: validations => WUIPluginFormValidation.sort(form, validations),
 						prepare: () => WUIPluginFormValidation.prepare(form),
 						clear: () => WUIPluginFormValidation.clear(form),
 						reset: () => WUIPluginFormValidation.reset(form),
@@ -88,12 +91,25 @@ class WUIPluginFormValidation {
 		return values;
 	}
 
+	static sort(form, validations) {
+		const names = this.getNames(form);
+		const getIndex = validation => {
+			const index = names.findIndex(name => validation.match(new RegExp("^" + this.#escapeRegExp(name))));
+			return index === -1 ? names.length : index;
+		};
+		return [...validations].sort((a, b) => getIndex(a) - getIndex(b));
+	}
+
 	static prepare(form) {
 		this.getNamesPositions(form).forEach(({ name, position }) => {
 			const field = form.getField(name, position);
 			const input = form.getInput(name, position);
 			const icon = field.querySelector(".wui-icon:last-child");
-			input.addEventListener("focus", () => {
+			const component = input.parentElement.matches(this.#componentSelector) ? input.parentElement : null;
+			const onActivate = () => {
+				if (component?.classList.contains("disabled")) {
+					return;
+				}
 				if (field.classList.contains("invalid")) {
 					if (name.match(/password/i)) {
 						field.classList.remove("invalid");
@@ -114,7 +130,9 @@ class WUIPluginFormValidation {
 						});
 					}
 				}
-			});
+			};
+			(component ?? input).addEventListener(component ? "focusin" : "focus", onActivate);
+			component?.addEventListener("click", onActivate);
 			if (icon && name.match(/password/i)) {
 				icon.addEventListener("click", () => {
 					if (input.type.match(/password/i)) {

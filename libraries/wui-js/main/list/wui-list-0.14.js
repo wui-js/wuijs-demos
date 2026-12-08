@@ -1,14 +1,14 @@
 /*
- * @file wui-list-0.13.js
+ * @file wui-list-0.14.js
  * @class WUIList
- * @version 0.13
+ * @version 0.14
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUIList {
 
-	static version = "0.13";
+	static version = "0.14";
 	static #defaults = {
 		selector: ".wui-list",
 		paging: 0,
@@ -140,6 +140,19 @@ class WUIList {
 		return this.#htmlElement;
 	}
 
+	#resolveButtonOption(name, type, fallback, rowButtonOptions, buttonOptions, index, id) {
+		const rowValue = rowButtonOptions[name];
+		const value = buttonOptions[name];
+		return typeof (rowValue) === type ? rowValue :
+			typeof (value) === type ? value :
+			typeof (value) === "function" ? value(index, id) :
+			fallback;
+	}
+
+	#getClientX(event) {
+		return event.type.startsWith("touch") ? event.touches[0].clientX : event.clientX;
+	}
+
 	#runTransition(element, property, onEnd) {
 		const duration = element instanceof HTMLElement ? parseFloat(getComputedStyle(element).transitionDuration) * 1000 || 0 : 0;
 		const finish = () => {
@@ -174,6 +187,17 @@ class WUIList {
 
 	#cancelTransitions() {
 		Array.from(this.#transitionCleanups.values()).forEach(cleanup => cleanup());
+	}
+
+	#updateEdges() {
+		const htmlElement = this.#htmlElement;
+		if (htmlElement instanceof HTMLDivElement) {
+			const visibles = Array.from(htmlElement.children).filter(child => !child.classList.contains("hidden") && !(child.classList.contains("inner-row") && child.previousElementSibling !== null && child.previousElementSibling.classList.contains("hidden")));
+			Array.from(htmlElement.children).forEach(child => {
+				child.classList.toggle("first", child === visibles[0]);
+				child.classList.toggle("last", child === visibles[visibles.length - 1]);
+			});
+		}
 	}
 
 	init() {
@@ -214,6 +238,7 @@ class WUIList {
 				const slider = this.buttons.length > 0;
 				const over = "over" in rowOptions ? rowOptions.over : true;
 				const enabled = "enabled" in rowOptions ? rowOptions.enabled : true;
+				const hidden = "hidden" in rowOptions ? rowOptions.hidden : false;
 				row.dataset.index = i;
 				if (id !== null) {
 					row.dataset.id = id;
@@ -222,8 +247,16 @@ class WUIList {
 				row.classList.toggle("slider", slider);
 				row.classList.toggle("non-over", !over);
 				row.classList.toggle("disabled", !enabled);
+				row.classList.toggle("hidden", hidden);
 				row.append(strip);
 				strip.className = "strip";
+				this.#strips[i] = {
+					element: strip,
+					drag: false,
+					initX: null,
+					direction: null,
+					open: false
+				};
 				this.columns.forEach((colOptions, j) => {
 					const cell = document.createElement("div");
 					cell.className = "cell";
@@ -238,55 +271,26 @@ class WUIList {
 					strip.append(cell);
 				});
 				strip.addEventListener("click", () => {
-					const dragged = this.buttons.length > 0 && this.#strips[i].direction !== null;
-					if (this.buttons.length > 0) {
-						this.#strips[i].direction = null;
-					}
+					const dragged = this.#strips[i].direction !== null;
+					this.#strips[i].direction = null;
 					if (!dragged) {
 						if (typeof (this.onClick) === "function") {
 							this.onClick(i, id, !row.classList.contains("disabled"), rowOptions);
 						}
-						this.#strips.forEach((str, s) => {
-							if (str.open) {
-								htmlElement.querySelector(".row:nth-of-type(" + (s + 1) + ") > .strip").style.marginRight = "0px";
-								this.#strips[s].open = false;
-							}
-						});
+						this.#closeStrips();
 					}
 				});
-				if (this.buttons.length > 0) {
+				if (slider) {
 					const buttons = document.createElement("div");
 					buttons.className = "buttons under";
-					this.#strips[i] = {
-						drag: false,
-						initX: null,
-						direction: null,
-						open: false
-					};
 					this.buttons.forEach((btnOptions, b) => {
 						const button = document.createElement("div");
 						const icon = document.createElement("div");
 						const rowBtnOptions = Array.isArray(rowOptions.buttons) && typeof (rowOptions.buttons[b]) === "object" && rowOptions.buttons[b] !== null ? rowOptions.buttons[b] : {};
-						const iconClass =
-							typeof (rowBtnOptions.iconClass) === "string" ? rowBtnOptions.iconClass :
-							typeof (btnOptions.iconClass) === "string" ? btnOptions.iconClass :
-							typeof (btnOptions.iconClass) === "function" ? btnOptions.iconClass(i, id) :
-							"";
-						const bgcolor =
-							typeof (rowBtnOptions.bgcolor) === "string" ? rowBtnOptions.bgcolor :
-							typeof (btnOptions.bgcolor) === "string" ? btnOptions.bgcolor :
-							typeof (btnOptions.bgcolor) === "function" ? btnOptions.bgcolor(i, id) :
-							"";
-						const danger =
-							typeof (rowBtnOptions.danger) === "boolean" ? rowBtnOptions.danger :
-							typeof (btnOptions.danger) === "boolean" ? btnOptions.danger :
-							typeof (btnOptions.danger) === "function" ? btnOptions.danger(i, id) :
-							false;
-						const enabled =
-							typeof (rowBtnOptions.enabled) === "boolean" ? rowBtnOptions.enabled :
-							typeof (btnOptions.enabled) === "boolean" ? btnOptions.enabled :
-							typeof (btnOptions.enabled) === "function" ? btnOptions.enabled(i, id) :
-							true;
+						const iconClass = this.#resolveButtonOption("iconClass", "string", "", rowBtnOptions, btnOptions, i, id);
+						const bgcolor = this.#resolveButtonOption("bgcolor", "string", "", rowBtnOptions, btnOptions, i, id);
+						const danger = this.#resolveButtonOption("danger", "boolean", false, rowBtnOptions, btnOptions, i, id);
+						const enabled = this.#resolveButtonOption("enabled", "boolean", true, rowBtnOptions, btnOptions, i, id);
 						button.className = `button ${this.buttonsStyle}`;
 						icon.className = "icon";
 						if (!enabled) {
@@ -302,70 +306,61 @@ class WUIList {
 							});
 						}
 						button.addEventListener("click", () => {
-							const strip = htmlElement.querySelector(".row:nth-of-type(" + (i + 1) + ") > .strip");
 							if (enabled && typeof (btnOptions.onClick) === "function") {
 								btnOptions.onClick(i, id);
 							}
-							if (strip instanceof HTMLElement) {
-								strip.style.marginRight = "0px";
-							}
+							strip.style.marginRight = "0px";
 						});
 						button.append(icon);
 						buttons.append(button);
-						["touchstart", "mousedown"].forEach(type => {
-							strip.addEventListener(type, event => {
-								if (!row.classList.contains("disabled") && !this.#strips[i].drag) {
-									const initX = (event.type === "touchstart" ? event.touches[0].clientX : event.clientX || event.clientX) - event.target.offsetParent.offsetLeft;
-									this.#strips[i].initX = initX;
-									this.#strips[i].drag = Boolean(type === "touchstart" || event.buttons === 1);
-									this.#strips[i].direction = null;
-									buttons.classList.remove("under");
-								}
-							});
-						});
-						["touchmove", "mousemove"].forEach(type => {
-							strip.addEventListener(type, event => {
-								if (this.#strips[i].drag) {
-									const initX = parseFloat(this.#strips[i].initX);
-									const moveX = (event.type === "touchmove" ? event.touches[0].clientX : event.clientX || event.clientX) - event.target.offsetParent.offsetLeft;
-									const diffX = moveX - initX;
-									const direction = diffX > 10 ? "right" : diffX < -10 ? "left" : null;
-									if (direction === "left") {
-										this.#strips.forEach((_, s) => {
-											if (this.#strips[s].open && s !== i) {
-												htmlElement.querySelector(".row:nth-of-type(" + (s + 1) + ") > .strip").style.marginRight = "0px";
-												this.#strips[s].open = false;
-											}
-										});
-									}
-									this.#strips[i].direction = direction;
-								}
-							});
-						});
-						["touchend", "mouseup"].forEach(type => {
-							strip.addEventListener(type, () => {
-								if (this.#strips[i].drag) {
-									this.#strips[i].drag = false;
-									this.#strips[i].initX = null;
-									if (this.#strips[i].direction !== null) {
-										if (this.#strips[i].direction === "left") {
-											strip.style.marginRight = buttons.clientWidth + "px";
-											this.#strips[i].open = true;
-										} else if (this.#strips[i].direction === "right") {
-											strip.style.marginRight = "0px";
-											this.#strips[i].open = false;
-										}
-										this.#runTransition(strip, "margin-right", () => {
-											if (!this.#strips[i].open) {
-												buttons.classList.add("under");
-											}
-										});
-									}
-								}
-							});
-						});
 					});
 					row.append(buttons);
+					["touchstart", "mousedown"].forEach(type => {
+						strip.addEventListener(type, event => {
+							if (!row.classList.contains("disabled") && !this.#strips[i].drag) {
+								this.#strips[i].initX = this.#getClientX(event) - event.target.offsetParent.offsetLeft;
+								this.#strips[i].drag = Boolean(type === "touchstart" || event.buttons === 1);
+								this.#strips[i].direction = null;
+								buttons.classList.remove("under");
+							}
+						});
+					});
+					["touchmove", "mousemove"].forEach(type => {
+						strip.addEventListener(type, event => {
+							if (this.#strips[i].drag) {
+								const initX = parseFloat(this.#strips[i].initX);
+								const moveX = this.#getClientX(event) - event.target.offsetParent.offsetLeft;
+								const diffX = moveX - initX;
+								const direction = diffX > 10 ? "right" : diffX < -10 ? "left" : null;
+								if (direction === "left") {
+									this.#closeStrips(i);
+								}
+								this.#strips[i].direction = direction;
+							}
+						});
+					});
+					["touchend", "mouseup"].forEach(type => {
+						strip.addEventListener(type, () => {
+							if (this.#strips[i].drag) {
+								this.#strips[i].drag = false;
+								this.#strips[i].initX = null;
+								if (this.#strips[i].direction !== null) {
+									if (this.#strips[i].direction === "left") {
+										strip.style.marginRight = buttons.clientWidth + "px";
+										this.#strips[i].open = true;
+									} else if (this.#strips[i].direction === "right") {
+										strip.style.marginRight = "0px";
+										this.#strips[i].open = false;
+									}
+									this.#runTransition(strip, "margin-right", () => {
+										if (!this.#strips[i].open) {
+											buttons.classList.add("under");
+										}
+									});
+								}
+							}
+						});
+					});
 				}
 				htmlElement.append(row);
 				if ("innerContent" in rowOptions && typeof (rowOptions.innerContent) === "string" && rowOptions.innerContent.trim() !== "") {
@@ -378,16 +373,26 @@ class WUIList {
 				}
 			}
 			this.#properties.page = page;
+			this.#updateEdges();
 			if (typeof (this.onPrint) === "function") {
 				this.onPrint(page, this.pages, this.total);
 			}
 		}
 	}
 
+	#closeStrips(except = null) {
+		this.#strips.forEach((strip, index) => {
+			if (strip.open && index !== except) {
+				strip.element.style.marginRight = "0px";
+				strip.open = false;
+			}
+		});
+	}
+
 	enableRow(index, enabled = true) {
 		const htmlElement = this.#htmlElement;
 		if (index >= 0 && index < this.rows.length && htmlElement instanceof HTMLDivElement) {
-			const row = htmlElement.querySelector(".row:nth-of-type(" + (index + 1) + ")");
+			const row = htmlElement.querySelector(`.row[data-index="${index}"]`);
 			if (row instanceof HTMLElement) {
 				row.classList.toggle("disabled", !enabled);
 			}
@@ -395,12 +400,25 @@ class WUIList {
 		}
 	}
 
+	hiddenRow(index, hidden = true) {
+		const htmlElement = this.#htmlElement;
+		if (index >= 0 && index < this.rows.length && htmlElement instanceof HTMLDivElement) {
+			const row = htmlElement.querySelector(`.row[data-index="${index}"]`);
+			if (row instanceof HTMLElement) {
+				row.classList.toggle("hidden", hidden);
+			}
+			this.rows[index].hidden = hidden;
+			this.#updateEdges();
+		}
+	}
+
 	openInnerRow(index, open = true) {
 		const htmlElement = this.#htmlElement;
 		if (index >= 0 && index < this.rows.length && "innerContent" in this.rows[index] && typeof (this.rows[index].innerContent) === "string" && this.rows[index].innerContent.trim() !== "" && htmlElement instanceof HTMLDivElement) {
-			const innerRow = htmlElement.querySelector(".inner-row:nth-of-type(" + (index + 1) + ")");
+			const innerRow = htmlElement.querySelector(`.inner-row[data-index="${index}"]`);
 			if (innerRow instanceof HTMLElement) {
 				innerRow.classList.toggle("hidden", !open);
+				this.#updateEdges();
 			}
 		}
 	}

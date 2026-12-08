@@ -1,7 +1,7 @@
 /*
-@file wui-table-0.14.css
+@file wui-table-0.16.css
 @class WUITable
-@version 0.14
+@version 0.16
 @author Sergio E. Belmar V. (wuijs.project@gmail.com)
 @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
 */
@@ -234,15 +234,23 @@ div.wui-table > table > tbody > tr > td.disabled {
 
 @media screen and (max-width: 767px) {
 
-	div.wui-table {
-		font-size: var(--wui-table-mobile-textsize);
+	div.wui-table > table > thead > tr > th {
+		font-size: var(--wui-table-mobile-column-textsize);
+	}
+
+	div.wui-table > table > tbody > tr > td {
+		font-size: var(--wui-table-mobile-row-textsize);
 	}
 }
 
 @media screen and (min-width: 768px) {
 
-	div.wui-table {
-		font-size: var(--wui-table-textsize);
+	div.wui-table > table > thead > tr > th {
+		font-size: var(--wui-table-column-textsize);
+	}
+
+	div.wui-table > table > tbody > tr > td {
+		font-size: var(--wui-table-row-textsize);
 	}
 }
 
@@ -251,6 +259,19 @@ div.wui-table > table > tbody > tr > td.disabled {
 div.wui-table > table > :is(thead, tbody) > tr > :is(th, td) .wui-icon {
 	width: 20px;
 	height: 20px;
+}
+
+div.wui-table > table.align-center > :is(thead, tbody) > tr > :is(th, td) .wui-icon,
+div.wui-table > table > :is(thead, tbody).align-center > tr > :is(th, td) .wui-icon,
+div.wui-table > table > :is(thead, tbody) > tr > :is(th, td).align-center .wui-icon {
+	margin-right: auto;
+	margin-left: auto;
+}
+
+div.wui-table > table.align-right > :is(thead, tbody) > tr > :is(th, td) .wui-icon,
+div.wui-table > table > :is(thead, tbody).align-right > tr > :is(th, td) .wui-icon,
+div.wui-table > table > :is(thead, tbody) > tr > :is(th, td).align-right .wui-icon {
+	margin-left: auto;
 }
 
 div.wui-table > table > thead > tr > th .wui-icon:not([class$="-color"]) {

@@ -1,8 +1,8 @@
 /*
-@file settings-0.2.css
+@file settings-0.3.css
 @class WUIPluginBodyTheme
 @theme ntapple
-@version 0.2
+@version 0.3
 @author Sergio E. Belmar V. (wuijs.project@gmail.com)
 @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
 */
@@ -19,9 +19,9 @@
 	--wuiplugin-bodytheme-borderradius-half: 14px;
 	--wuiplugin-bodytheme-borderradius-high: 22px;
 	--wuiplugin-bodytheme-borderradius-round: 50%;
-	--wuiplugin-bodytheme-titlefont: "SanFrancisco", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-	--wuiplugin-bodytheme-textfont: "SanFrancisco", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-	--wuiplugin-bodytheme-textweight: 300;
+	--wuiplugin-bodytheme-titlefont: -apple-system, BlinkMacSystemFont, "SanFrancisco", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--wuiplugin-bodytheme-textfont: -apple-system, BlinkMacSystemFont, "SanFrancisco", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--wuiplugin-bodytheme-textweight: 400;
 	--wuiplugin-bodytheme-textsize-xsmall: 10px;
 	--wuiplugin-bodytheme-textsize-small: 11px;
 	--wuiplugin-bodytheme-textsize-medium: 12px;
@@ -153,8 +153,8 @@
 	--wui-tabs-bgcolor: transparent;
 	--wui-tabs-tab-margin: 3px;
 	--wui-tabs-tab-borderradius: calc(var(--wui-tabs-tab-height) / 2);
-	--wui-menubar-shadow: rgb(from var(--wuiplugin-bodytheme-shadowcolor-low) r g b / 10%) 0px 4px 12px;
 	--wui-menubar-bar-bordercolor: rgb(from var(--wuiplugin-bodytheme-bordercolor-high) r g b / 20%);
+	--wui-menubar-button-textsize: var(--wuiplugin-bodytheme-textsize-normal);
 	--wui-menubar-mobile-bar-height: 46px;
 	--wui-menubar-mobile-bar-bgcolor-top: rgb(from var(--wuiplugin-bodytheme-bgcolor-out) r g b / 72%);
 	--wui-menubar-mobile-bar-bgcolor-bottom: rgb(from var(--wuiplugin-bodytheme-bgcolor-out) r g b / 72%);
@@ -163,6 +163,7 @@
 	--wui-menubar-mobile-bar-button-borderradius: 9999px;
 	--wui-menubar-mobile-bar-filter: var(--wuiplugin-bodytheme-box-filter);
 	--wui-list-shadow: rgb(from var(--wuiplugin-bodytheme-shadowcolor-low) r g b / 10%) 0px 4px 12px;
+	--wui-list-row-textcolor-out: rgb(from var(--wuiplugin-bodytheme-textcolor-active) r g b / 85%);
 	--wui-table-shadow: rgb(from var(--wuiplugin-bodytheme-shadowcolor-low) r g b / 10%) 0px 4px 12px;
 	--wui-form-legend-texttransform: none;
 	--wui-form-input-bordercolor-out: transparent;
@@ -175,6 +176,7 @@
 	--wui-form-button-bordercolor-danger-over: var(--wuiplugin-bodytheme-utilitycolor-danger);
 	--wui-form-button-bgcolor-out: var(--wuiplugin-bodytheme-bgcolor-field);
 	--wui-form-button-bgcolor-over: var(--wuiplugin-bodytheme-bgcolor-over);
+	--wui-form-message-highlight-bgcolor: rgb(from var(--wuiplugin-bodytheme-utilitycolor-highlight) r g b / 90%);
 	--wui-form-mobile-textsize: var(--wuiplugin-bodytheme-textsize-xlarge);
 	--wui-form-mobile-input-height: 44px;
 	--wui-datepicker-box-month-titlecolor: var(--wuiplugin-bodytheme-graycolor-low);
@@ -207,8 +209,8 @@
 	--wui-button-mobile-default-height: 44px;
 	--wui-button-mobile-submit-height: 44px;
 	--wui-buttonbar-shadow: none;
-	--wui-buttonbar-bordercolor: transparent;
-	--wui-buttonbar-borderwidth: 0px;
+	--wui-buttonbar-bordercolor: light-dark(rgb(from #000 r g b / 10%), rgb(from #fff r g b / 12%));
+	--wui-buttonbar-borderwidth: 1px;
 	--wui-buttonbar-bgcolor: var(--wuiplugin-bodytheme-bgcolor-field);
 	--wui-buttonbar-padding: 2px;
 	--wui-buttonbar-button-height: 28px;
@@ -224,9 +226,34 @@
 	--wui-buttonbar-mobile-button-textsize: var(--wuiplugin-bodytheme-textsize-large);
 }
 
+@media not (prefers-contrast: more) {
+
+	.wuiplugin-bodytheme.ntapple.tinted {
+
+		/* dark mode: hue and chroma from --wuiplugin-bodytheme-tintcolor-dark (oklab a b), lightness fixed per role */
+
+		--wuiplugin-bodytheme-tintcolor: var(--wuiplugin-bodytheme-tintcolor-dark, #2b3034);
+		--wuiplugin-bodytheme-graycolor-high-dark: oklab(from var(--wuiplugin-bodytheme-tintcolor) 0.410 a b);
+		--wuiplugin-bodytheme-bordercolor-max-dark: oklab(from var(--wuiplugin-bodytheme-tintcolor) 0.509 a b);
+		--wuiplugin-bodytheme-bordercolor-high-dark: oklab(from var(--wuiplugin-bodytheme-tintcolor) 0.410 a b);
+		--wuiplugin-bodytheme-bordercolor-low-dark: oklab(from var(--wuiplugin-bodytheme-tintcolor) 0.349 a b);
+		--wuiplugin-bodytheme-bgcolor-box-dark: oklab(from var(--wuiplugin-bodytheme-tintcolor) 0.240 a b);
+		--wuiplugin-bodytheme-bgcolor-out-dark: oklab(from var(--wuiplugin-bodytheme-tintcolor) 0.306 a b);
+		--wuiplugin-bodytheme-bgcolor-over-dark: oklab(from var(--wuiplugin-bodytheme-tintcolor) 0.361 a b);
+		--wuiplugin-bodytheme-bgcolor-fieldset-dark: oklab(from var(--wuiplugin-bodytheme-tintcolor) 0.306 a b);
+		--wuiplugin-bodytheme-bgcolor-field-dark: oklab(from var(--wuiplugin-bodytheme-tintcolor) 0.349 a b);
+
+		/* components */
+
+		--wui-buttonbar-button-bgcolor-selected: light-dark(var(--wuiplugin-bodytheme-graycolor-max-light), oklab(from var(--wuiplugin-bodytheme-tintcolor) 0.501 a b));
+	}
+}
+
 @media (prefers-contrast: more) {
 
 	.wuiplugin-bodytheme.ntapple {
+
+		--wui-list-row-textcolor-out: var(--wuiplugin-bodytheme-textcolor-active);
 
 		/* light mode */
 

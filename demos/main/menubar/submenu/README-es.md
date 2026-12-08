@@ -12,7 +12,7 @@ Las subopciones con hijos se despliegan como grupos colapsables. Con `submenuMod
 
 ## Stack WUI/JS
 
-- WUIIcon - 0.16
+- WUIIcon - 0.17
 - WUIMenubar - 0.12
 
 ## Documentación
@@ -65,8 +65,8 @@ body {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.css">
 <link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.12.root.css">
 <link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.12.css">
 <script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.12.js"></script>

@@ -102,34 +102,36 @@ Los demos de WUI/JS Demos están disponibles en CodeSandbox.io en la siguiente d
 	Esta demo muestra el uso de WUIForm con estilo de línea y entradas HTML nativas.<br><br>
 22.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-wuiinputs&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-wuiinputs&lang=es)<br>
 	Esta demostración muestra el uso de WUIForm con estilo de relleno y componentes de entrada WUI.<br><br>
-23.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-format-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-format-basic&lang=es)<br>
+23.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-buildhtml&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-buildhtml&lang=es)<br>
+	Esta demostración muestra el uso del método `buildHtml()` de WUIForm para construir el formulario desde propiedades declarativas.<br><br>
+24.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-format-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-format-basic&lang=es)<br>
 	Esta demostración muestra el uso de WUIFormat para el formato de números, cadenas y fechas.<br><br>
-24.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-selectpicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-selectpicker-basic&lang=es)<br>
+25.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-selectpicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-selectpicker-basic&lang=es)<br>
 	Esta demo muestra el uso de las funciones básicas de WUISelectpicker.<br><br>
-25.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-datepicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-datepicker-basic&lang=es)<br>
+26.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-datepicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-datepicker-basic&lang=es)<br>
 	Esta demo muestra el uso de las funciones básicas de WUIDatepicker.<br><br>
-26.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-timepicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-timepicker-basic&lang=es)<br>
+27.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-timepicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-timepicker-basic&lang=es)<br>
 	Esta demo muestra el uso de las funciones básicas de WUITimepicker.<br><br>
-27.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-colorpicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-colorpicker-basic&lang=es)<br>
+28.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-colorpicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-colorpicker-basic&lang=es)<br>
 	Esta demo muestra el uso de las funciones básicas de WUIColorpicker.<br><br>
-28.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-avatarpicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-avatarpicker-basic&lang=es)<br>
+29.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-avatarpicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-avatarpicker-basic&lang=es)<br>
 	Esta demo muestra el uso de las funciones básicas de WUIAvatarpicker.<br><br>
-29.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-switch-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-switch-basic&lang=es)<br>
+30.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-switch-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-switch-basic&lang=es)<br>
 	Esta demo muestra el uso de las funciones básicas de WUISwitch.<br><br>
-30.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-intensity-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-intensity-basic&lang=es)<br>
+31.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-intensity-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-intensity-basic&lang=es)<br>
 	Esta demo muestra el uso de las funciones básicas de WUIIntensity.<br><br>
-31.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-button-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-button-basic&lang=es)<br>
+32.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-button-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-button-basic&lang=es)<br>
 	Esta demostración muestra el uso de las funciones básicas de WUIButton.<br><br>
-32.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-buttonbar-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-buttonbar-basic&lang=es)<br>
+33.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-buttonbar-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-buttonbar-basic&lang=es)<br>
 	Esta demostración muestra el uso de las funciones básicas de WUIButtonbar.<br><br>
-33.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=es)<br>
+34.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=es)<br>
 	Esta demostración muestra el uso de las funciones básicas de WUICodebox.<br><br>
-34.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=es)<br>
+35.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=es)<br>
 	Esta demostración muestra el uso de las funciones básicas de WUIMarkdown.<br><br>
 
 ## WUI/JS Plugins Lib
 
-1.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-plugin-themes-switchmode&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-plugin-themes-switchmode&lang=es)<br>
-	Esta demostración muestra el uso de la funcionalidad de cambiar entre modo claro y oscuro de WUIPluginThemes.<br><br>
-2.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-plugin-themes-customtheme&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-plugin-themes-customtheme&lang=es)<br>
-	Esta demostración muestra el uso de los temas predefinidos personalizados de WUIPluginThemes.<br><br>
+1.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-plugin-bodytheme-switchmode&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-plugin-bodytheme-switchmode&lang=es)<br>
+	Esta demostración muestra el uso de la funcionalidad de cambiar entre modo claro y oscuro de WUIPluginBodyTheme.<br><br>
+2.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-plugin-bodytheme-customtheme&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-plugin-bodytheme-customtheme&lang=es)<br>
+	Esta demostración muestra el uso de los temas predefinidos personalizados de WUIPluginBodyTheme.<br><br>

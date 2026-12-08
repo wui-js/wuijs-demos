@@ -12,7 +12,7 @@ Sub-options with children are displayed as collapsible groups. With `submenuMode
 
 ## WUI/JS Stack
 
-- WUIIcon - 0.16
+- WUIIcon - 0.17
 - WUIMenubar - 0.12
 
 ## Documentation
@@ -65,8 +65,8 @@ body {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.css">
 <link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.12.root.css">
 <link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.12.css">
 <script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.12.js"></script>

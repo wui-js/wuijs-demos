@@ -198,7 +198,7 @@ div.wui-menubar > .submenu > .main .button.disabled > .text {
 div.wui-menubar > .submenu > .header {
 	display: flex;
 	width: 100%;
-	height: calc(var(--wui-menubar-submenu-button-iconsize) + var(--wui-menubar-submenu-borderradius));
+	height: calc(var(--wui-menubar-submenu-button-iconsize) + 2 * var(--wui-menubar-submenu-borderradius));
 	margin: 0;
 	padding: 0;
 	align-items: center;
@@ -208,8 +208,7 @@ div.wui-menubar > .submenu > .header {
 div.wui-menubar > .submenu > .header > .close {
 	width: var(--wui-menubar-submenu-button-iconsize);
 	height: var(--wui-menubar-submenu-button-iconsize);
-	margin-top: var(--wui-menubar-submenu-borderradius);
-    margin-right: var(--wui-menubar-submenu-borderradius);
+	margin-right: var(--wui-menubar-submenu-borderradius);
 	background-color: var(--wui-menubar-close-bgcolor);
 	cursor: pointer;
 	background-color: var(--wui-menubar-close-iconcolor);
@@ -440,7 +439,7 @@ div.wui-menubar > :is(.bar, .submenu) > .main .button > :is(.tooltip, .bubble).h
 		min-width: 0;
 		padding-left: 12px;
 		flex-grow: 1;
-		font-size: var(--wui-menubar-button-textsize);
+		font-size: var(--wui-menubar-mobile-submenu-button-textsize);
 	}
 
 	div.wui-menubar > .bar > .main > :is(.separation, .button.hidden-mobile) {
@@ -575,7 +574,8 @@ div.wui-menubar > :is(.bar, .submenu) > .main .button > :is(.tooltip, .bubble).h
 		font-size: var(--wui-menubar-button-textsize);
 	}
 
-	div.wui-menubar:not(.expanded, .autoexpand:hover, .autoexpand:focus-within, .quickpanel-submenu, .smallpanel-submenu:has(> .submenu.opened)) > .bar > .main .button:is(:hover, :focus):not(.disabled) > .tooltip {
+	div.wui-menubar:not(.expanded, .autoexpand:hover, .autoexpand:focus-within, .quickpanel-submenu, .smallpanel-submenu:has(> .submenu.opened)) > .bar > .main .button:is(:hover, :focus):not(.disabled) > .tooltip,
+	div.wui-menubar.quickpanel-submenu:not(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .button:is(:hover, :focus):not(.disabled, :has(> .opener)) > .tooltip {
 		display: block;
 		font-size: var(--wui-menubar-tooltip-textsize);
 	}
@@ -617,6 +617,10 @@ div.wui-menubar > :is(.bar, .submenu) > .main .button > :is(.tooltip, .bubble).h
 		opacity: 1;
 	}
 
+	div.wui-menubar > .submenu > .main .button > .text {
+		font-size: var(--wui-menubar-submenu-button-textsize);
+	}
+
 	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .button > .text > *,
 	div.wui-menubar > .submenu > .main .button > .text > * {
 		width: 130px;
@@ -647,9 +651,19 @@ div.wui-menubar > :is(.bar, .submenu) > .main .button > :is(.tooltip, .bubble).h
 		width: auto;
 	}
 
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main {
+		gap: 1px;
+	}
+
 	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button {
-		padding-left: 6px;
+		height: 30px;
+		padding: 0 10px;
+		gap: 10px;
 		justify-content: flex-start;
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button.separator::before {
+		top: -4px;
 	}
 
 	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button > :is(img, .icon) {
@@ -658,7 +672,8 @@ div.wui-menubar > :is(.bar, .submenu) > .main .button > :is(.tooltip, .bubble).h
 
 	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button > .text {
 		min-width: 0;
-		padding-right: 12px;
+		padding-left: 0;
+		padding-right: 0;
 		flex-grow: 1;
 	}
 }

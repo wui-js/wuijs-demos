@@ -10,7 +10,7 @@ This demo shows the use of WUITabs's basic functionality.
 
 ## WUI/JS Stack
 
-- WUIIcon - 0.16
+- WUIIcon - 0.17
 - WUITabs - 0.9
 
 ## Documentation
@@ -69,8 +69,8 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.css">
 <link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.9.root.css">
 <link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.9.css">
 <script type="text/javascript" src="/libraries/wui-js/main/tabs/wui-tabs-0.9.js"></script>

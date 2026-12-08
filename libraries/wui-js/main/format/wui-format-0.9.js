@@ -1,14 +1,14 @@
 /*
- * @file wui-format-0.8.js
+ * @file wui-format-0.9.js
  * @class WUIFormat
- * @version 0.8
+ * @version 0.9
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUIFormat {
 
-	static version = "0.8";
+	static version = "0.9";
 	static #defaults = {
 		number: {
 			numberPrefix: "",
@@ -99,12 +99,7 @@ class WUIFormat {
 			return this;
 		}
 		Number.prototype.wuiToString = function (options = {}) {
-			const defaults = structuredClone(this.wuiDefaults);
-			Object.entries(defaults).forEach(([name, value]) => {
-				if (!(name in options)) {
-					options[name] = value;
-				}
-			});
+			options = { ...structuredClone(this.wuiDefaults), ...options };
 			const prefix = options.numberPrefix;
 			const thoSep = options.thousandsSeparator;
 			const decSep = options.decimalSeparator;
@@ -316,12 +311,7 @@ class WUIFormat {
 			}
 		}
 		Date.prototype.wuiLoad = function (value, format = "default", options = {}) {
-			const defaults = structuredClone(this.wuiDefaults);
-			Object.entries(defaults).forEach(([name, value]) => {
-				if (!(name in options)) {
-					options[name] = value;
-				}
-			});
+			options = { ...structuredClone(this.wuiDefaults), ...options };
 			let string = "";
 			switch (format.toLowerCase()) {
 				case "default":
@@ -391,16 +381,7 @@ class WUIFormat {
 				case "rfc1123":
 				case "rfc2616": return this.toUTCString();
 			}
-			const defaults = structuredClone(this.wuiDefaults);
-			Object.entries(defaults).forEach(([name, value]) => {
-				if (!(name in options)) {
-					options[name] = value;
-				}
-			});
-			if (format.match(/^(rfc1123|rfc2616)$/i)) {
-				this.wuiLoadNames("en-US");
-				options.utc = true;
-			}
+			options = { ...structuredClone(this.wuiDefaults), ...options };
 			const utc = options.utc || false;
 			const year = utc ? this.getUTCFullYear() : this.getFullYear(),
 				month = utc ? this.getUTCMonth() + 1 : this.getMonth() + 1,
@@ -420,7 +401,7 @@ class WUIFormat {
 				})();
 			const patterns = {
 				"yyyy": year,
-				"yy": year.toString().substring(2, 2),
+				"yy": year.toString().substring(2),
 				"mmmm": monthName,
 				"mmm": monthName.substr(0, 3),
 				"mm": ("0" + month).slice(-2),
@@ -465,7 +446,7 @@ class WUIFormat {
 				string = string.replace(new RegExp("\\b" + key + "\\b"), patterns[key]);
 			}
 			if (format.match(/^(numeric|longtime|atom|rfc3339)$/i)) {
-				string.replace(/\s/g, "");
+				string = string.replace(/\s/g, "");
 			} else {
 				for (let i = 0; i < options.formatDelimiters.length; i++) {
 					string = string.replace(new RegExp("\\" + options.formatDelimiters[i], "g"), "");

@@ -10,8 +10,8 @@ Esta demostración muestra el uso de WUIForm con estilo caja e inputs HTML nativ
 
 ## Stack WUI/JS
 
-- WUIIcon - 0.16
-- WUIForm - 0.17
+- WUIIcon - 0.17
+- WUIForm - 0.18
 
 ## Documentación
 
@@ -47,11 +47,11 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.css">
-<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.17.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.18.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.18.css">
+<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.18.js"></script>
 ```
 
 Código HTML:

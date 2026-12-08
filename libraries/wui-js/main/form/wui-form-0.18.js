@@ -1,14 +1,14 @@
 /*
- * @file wui-form-0.17.js
+ * @file wui-form-0.18.js
  * @class WUIForm
- * @version 0.17
+ * @version 0.18
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUIForm {
 
-	static version = "0.17";
+	static version = "0.18";
 	static #defaults = {
 		selector: ".wui-form",
 		bodyItems: [],
@@ -158,8 +158,8 @@ class WUIForm {
 		if (typeof (attr.id) === "string" && attr.id !== "") {
 			element.id = attr.id;
 		}
-		if (typeof (attr.class) === "string" && attr.class !== "") {
-			element.className = attr.class;
+		if (typeof (attr.class) === "string" && attr.class.trim() !== "") {
+			element.classList.add(...attr.class.trim().split(/\s+/));
 		}
 		if (typeof (attr.data) === "object" && !Array.isArray(attr.data) && attr.data !== null) {
 			Object.assign(element.dataset, attr.data);
@@ -293,8 +293,8 @@ class WUIForm {
 							}
 							fieldset.append(element);
 						} else {
-							const field = document.createElement("div");
-							field.className = "field";
+							const field = this.#buildElement("div", { class: item.class, data: item.data });
+							field.classList.add("field");
 							if (typeof (item.mode) === "string" && item.mode.match(/^(inline|stack)$/i)) {
 								field.classList.add(item.mode.toLowerCase());
 							}
@@ -445,6 +445,10 @@ class WUIForm {
 		return input;
 	}
 
+	getComponent(name, position = 0) {
+		return this.#getNode(name, "component", position);
+	}
+
 	getData(name, position = 0) {
 		return this.#getNode(name, "data", position);
 	}
@@ -530,6 +534,7 @@ class WUIForm {
 			case "righticon": return icons[icons.length - 1] ?? null;
 			case "label": return field.querySelector(":scope > label");
 			case "input": return field.querySelector(":scope > input, :scope > select, :scope > textarea, :scope > div > input");
+			case "component": return field.querySelector(":scope > .wui-selectpicker, :scope > .wui-datepicker, :scope > .wui-timepicker, :scope > .wui-colorpicker, :scope > .wui-avatarpicker, :scope > .wui-switch, :scope > .wui-intensity");
 			case "data": return field.querySelector(":scope > data");
 			default: return null;
 		}

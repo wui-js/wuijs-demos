@@ -10,7 +10,7 @@ This demo shows the use of WUIDatepicker's basic functionality.
 
 ## WUI/JS Stack
 
-- WUIIcon - 0.16
+- WUIIcon - 0.17
 - WUIDatepicker - 0.16
 
 ## Documentation

@@ -52,6 +52,7 @@
 	--wui-menubar-submenu-button-textcolor-over: #1f2937;
 	--wui-menubar-submenu-button-textcolor-selected: #fff;
 	--wui-menubar-submenu-button-textcolor-disabled: #d5dce3;
+	--wui-menubar-submenu-button-textsize: 14px;
 	--wui-menubar-button-textsize: 12px;
 	--wui-menubar-tooltip-bgcolor: #000;
 	--wui-menubar-tooltip-textcolor: #fff;
@@ -67,4 +68,5 @@
 	--wui-menubar-mobile-bar-button-height: 36px;
 	--wui-menubar-mobile-bar-button-borderradius: 9999px;
 	--wui-menubar-mobile-bar-filter: none;
+	--wui-menubar-mobile-submenu-button-textsize: 16px;
 }

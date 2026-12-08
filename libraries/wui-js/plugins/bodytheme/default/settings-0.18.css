@@ -1,8 +1,8 @@
 /*
-@file settings-0.17.css
+@file settings-0.18.css
 @class WUIPluginBodyTheme
 @theme default
-@version 0.17
+@version 0.18
 @author Sergio E. Belmar V. (wuijs.project@gmail.com)
 @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
 */
@@ -114,7 +114,7 @@
 	--wuiplugin-bodytheme-textcolor-active-dark: #f3f4f6;
 	--wuiplugin-bodytheme-textcolor-focus-dark: #fff;
 	--wuiplugin-bodytheme-textcolor-onaccent-dark: #000;
-	--wuiplugin-bodytheme-textcolor-highlight-dark: #00000099;
+	--wuiplugin-bodytheme-textcolor-highlight-dark: #fff;
 	--wuiplugin-bodytheme-utilitycolor-highlight-dark: #1e90ff;
 	--wuiplugin-bodytheme-utilitycolor-success-dark: #22c55e;
 	--wuiplugin-bodytheme-utilitycolor-warning-dark: #f59e0b;
@@ -153,7 +153,6 @@
 	--wui-tabs-bgcolor: var(--wuiplugin-bodytheme-bgcolor-out);
 	--wui-tabs-tab-margin: 5px;
 	--wui-tabs-tab-borderradius: calc(var(--wui-tabs-tab-height) / 2);
-	--wui-menubar-shadow: rgb(from var(--wuiplugin-bodytheme-shadowcolor-low) r g b / 40%) 0px 4px 12px;
 	--wui-menubar-bar-bordercolor: var(--wuiplugin-bodytheme-bordercolor-high);
 	--wui-menubar-mobile-bar-height: 50px;
 	--wui-menubar-mobile-bar-bgcolor-top: var(--wuiplugin-bodytheme-bordercolor-low);
@@ -175,6 +174,7 @@
 	--wui-form-button-bordercolor-danger-over: var(--wui-button-danger-bordercolor-over);
 	--wui-form-button-bgcolor-out: var(--wui-button-default-bgcolor-out);
 	--wui-form-button-bgcolor-over: var(--wui-button-default-bgcolor-over);
+	--wui-form-message-highlight-bgcolor: rgb(from var(--wuiplugin-bodytheme-utilitycolor-highlight) r g b / 90%);
 	--wui-form-mobile-textsize: max(16px, var(--wuiplugin-bodytheme-textsize-large));
 	--wui-form-mobile-input-height: 32px;
 	--wui-datepicker-box-month-titlecolor: var(--wuiplugin-bodytheme-graycolor-half);

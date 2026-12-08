@@ -12,7 +12,7 @@ This demo shows the use of WUIPluginBodyTheme's switch light and dark mode funct
 
 - WUIBody - 0.12
 - WUISwitch - 0.11
-- WUIPluginBodyTheme - 0.17
+- WUIPluginBodyTheme - 0.18
 
 ## Documentation
 
@@ -53,11 +53,11 @@ HTML head:
 
 ```html
 <link type="text/css" rel="stylesheet" href="./libraries/wui-js/main/switch/wui-switch-0.11.css">
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/plugins/bodytheme/wuiplugin-bodytheme-0.17.css">
-<link type="text/css" rel="stylesheet" href="./libraries/wui-js/plugins/bodytheme/default/settings-0.17.css">
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/plugins/bodytheme/wuiplugin-bodytheme-0.18.css">
+<link type="text/css" rel="stylesheet" href="./libraries/wui-js/plugins/bodytheme/default/settings-0.18.css">
 <script type="text/javascript" src="./libraries/wui-js/main/body/wui-body-0.12.js"></script>
 <script type="text/javascript" src="./libraries/wui-js/main/switch/wui-switch-0.11.js"></script>
-<script type="text/javascript" src="./libraries/wui-js/plugins/bodytheme/wuiplugin-bodytheme-0.17.js"></script>
+<script type="text/javascript" src="./libraries/wui-js/plugins/bodytheme/wuiplugin-bodytheme-0.18.js"></script>
 ```
 
 HTML code:

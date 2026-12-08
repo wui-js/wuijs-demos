@@ -1,7 +1,7 @@
 /*
-@file wui-list-0.13.root.css
+@file wui-list-0.14.root.css
 @class WUIList
-@version 0.13
+@version 0.14
 @author Sergio E. Belmar V. (wuijs.project@gmail.com)
 @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
 */
@@ -15,7 +15,11 @@
 	--wui-list-scroll-bgcolor-over: rgb(from #353a40 r g b / 70%);
 	--wui-list-textsize: 14px;
 	--wui-list-row-height: 44px;
+	--wui-list-row-leftpadding: 10px;
+	--wui-list-row-rightpadding: 0px;
 	--wui-list-row-borderwidth: 1px;
+	--wui-list-row-borderleftinset: 10px;
+	--wui-list-row-borderrightinset: 0px;
 	--wui-list-row-bordercolor-out: #f0f0f3;
 	--wui-list-row-bordercolor-over: #f0f0f3;
 	--wui-list-row-bgcolor-out: #fdfdfe;

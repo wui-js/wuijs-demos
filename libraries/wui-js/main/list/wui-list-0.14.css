@@ -1,7 +1,7 @@
 /*
-@file wui-list-0.13.css
+@file wui-list-0.14.css
 @class WUIList
-@version 0.13
+@version 0.14
 @author Sergio E. Belmar V. (wuijs.project@gmail.com)
 @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
 */
@@ -48,14 +48,14 @@ div.wui-list > .row {
 	overflow: hidden;
 }
 
-div.wui-list > .row:first-child {
+div.wui-list > .row.first {
 	border-top-width: var(--wui-list-borderwidth);
 	border-top-color: var(--wui-list-bordercolor);
 	border-top-left-radius: var(--wui-list-borderradius);
 	border-top-right-radius: var(--wui-list-borderradius);
 }
 
-div.wui-list > .row:last-child {
+div.wui-list > .row.last {
 	border-bottom-width: var(--wui-list-borderwidth);
 	border-bottom-color: var(--wui-list-bordercolor);
 	border-bottom-left-radius: var(--wui-list-borderradius);
@@ -67,6 +67,8 @@ div.wui-list > .row > .strip {
 	position: relative;
 	height: 100%;
 	margin-right: 0px;
+	padding-left: var(--wui-list-row-leftpadding);
+	padding-right: var(--wui-list-row-rightpadding);
 	background-color: var(--wui-list-row-bgcolor-out);
 	transition: var(--strip-transition);
 	flex-wrap: wrap;
@@ -106,7 +108,7 @@ div.wui-list > .row > .strip > .cell.right {
 	justify-content: flex-end;
 }
 
-div.wui-list > .row > .strip > .cell .overflow
+div.wui-list > .row > .strip > .cell .overflow,
 div.wui-list > .row > .strip > .cell .text-overflow {
 	display: -webkit-box;
 	width: 100%;
@@ -117,11 +119,16 @@ div.wui-list > .row > .strip > .cell .text-overflow {
 	text-overflow: ellipsis;
 }
 
-div.wui-list > .row:not(:last-child) > .strip > .cell:not(:first-child) {
+div.wui-list > .row:not(.last) > .strip::after {
+	content: "";
+	position: absolute;
+	left: var(--wui-list-row-borderleftinset);
+	right: var(--wui-list-row-borderrightinset);
+	bottom: 0px;
 	border-bottom: var(--wui-list-row-borderwidth) solid var(--wui-list-row-bordercolor-out);
 }
 
-div.wui-list > .row:not(:last-child, .disabled) > .strip:is(:hover, :focus, :focus-within) > .cell:not(:first-child) {
+div.wui-list > .row:not(.last, .disabled) > .strip:is(:hover, :focus, :focus-within)::after {
 	border-bottom-color: var(--wui-list-row-bordercolor-over);
 }
 
@@ -171,11 +178,11 @@ div.wui-list > .row.slider > .buttons > .button.danger {
 	background-color: var(--wui-list-button-bgcolor-danger);
 }
 
-div.wui-list > .row.slider:first-child > .buttons > .button.stretch:last-child {
+div.wui-list > .row.slider.first > .buttons > .button.stretch:last-child {
 	border-top-right-radius: var(--wui-list-borderradius);
 }
 
-div.wui-list > .row.slider:last-child > .buttons > .button.stretch:last-child {
+div.wui-list > .row.slider.last > .buttons > .button.stretch:last-child {
 	border-bottom-right-radius: var(--wui-list-borderradius);
 }
 
@@ -205,13 +212,18 @@ div.wui-list > .inner-row {
 	color: var(--wui-list-innerrow-textcolor);
 }
 
-div.wui-list > .inner-row:last-child {
+div.wui-list > .inner-row.last {
 	border-bottom-left-radius: var(--wui-list-borderradius);
 	border-bottom-right-radius: var(--wui-list-borderradius);
 }
 
 div.wui-list > .inner-row.hidden {
 	display: none;
+}
+
+div.wui-list > .row.hidden,
+div.wui-list > .row.hidden + .inner-row {
+	display: none !important;
 }
 
 div.wui-list.scroll {

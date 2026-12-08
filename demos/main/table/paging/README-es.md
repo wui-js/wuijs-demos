@@ -11,7 +11,7 @@ Los datos de la tabla se cargan directamente durante la creación del componente
 
 ## Stack WUI/JS
 
-- WUITable - 0.15
+- WUITable - 0.16
 
 ## Documentación
 
@@ -89,9 +89,9 @@ footer {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.css">
-<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.15.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.16.css">
+<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.16.js"></script>
 ```
 
 Código HTML:

@@ -1,14 +1,14 @@
 /*
- * @file wui-intensity-0.8.js
+ * @file wui-intensity-0.9.js
  * @class WUIIntensity
- * @version 0.8
+ * @version 0.9
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUIIntensity {
 
-	static version = "0.8";
+	static version = "0.9";
 	static #defaults = {
 		selector: ".wui-intensity",
 		name: "",
@@ -16,6 +16,7 @@ class WUIIntensity {
 		enabled: true,
 		onChange: null
 	};
+	static #intensities = ["none", "low", "half", "high"];
 
 	#properties = {};
 	#htmlElement;
@@ -78,23 +79,11 @@ class WUIIntensity {
 		if ((typeof (value) === "string" || typeof (value) === "number") && value.toString().match(/^(0|1|2|3|none|low|half|high)$/i) && (this.#properties.enabled === undefined || this.#properties.enabled)) {
 			const htmlElement = this.#htmlElement;
 			const { input } = this.#htmlElements;
-			switch (value.toString().toLowerCase()) {
-				case "none": value = 0; break;
-				case "low": value = 1; break;
-				case "half": value = 2; break;
-				case "high": value = 3; break;
-				default: value = parseInt(value); break;
-			}
+			const index = WUIIntensity.#intensities.indexOf(value.toString().toLowerCase());
+			value = index > -1 ? index : parseInt(value);
 			this.#properties.value = value;
 			if (htmlElement instanceof HTMLDivElement && input instanceof HTMLInputElement) {
-				let intensity = "";
-				switch (value) {
-					case 0: intensity = "none"; break;
-					case 1: intensity = "low"; break;
-					case 2: intensity = "half"; break;
-					case 3: intensity = "high"; break;
-				}
-				htmlElement.dataset.value = intensity;
+				htmlElement.dataset.value = WUIIntensity.#intensities[value];
 				input.value = value;
 			}
 		}
@@ -181,6 +170,8 @@ class WUIIntensity {
 			input.min = 0;
 			input.max = 3;
 			input.step = 1;
+			input.value = this.#properties.value;
+			htmlElement.dataset.value = WUIIntensity.#intensities[input.value];
 			if (!this.enabled) {
 				input.setAttribute("disabled", "true");
 			} else {
@@ -229,13 +220,7 @@ class WUIIntensity {
 			});
 			input.addEventListener("input", event => {
 				const value = parseInt(event.target.value);
-				let intensity = "";
-				switch (value) {
-					case 0: intensity = "none"; break;
-					case 1: intensity = "low"; break;
-					case 2: intensity = "half"; break;
-					case 3: intensity = "high"; break;
-				}
+				const intensity = WUIIntensity.#intensities[value];
 				htmlElement.dataset.value = intensity;
 				if (typeof (this.onChange) === "function") {
 					this.onChange(value, intensity);

@@ -1,8 +1,8 @@
 /*
-@file light-0.2.css
+@file light-0.3.css
 @class WUIPluginBodyTheme
 @theme ntapple
-@version 0.2
+@version 0.3
 @author Sergio E. Belmar V. (wuijs.project@gmail.com)
 @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
 */
@@ -17,9 +17,9 @@
 	--wuiplugin-bodytheme-borderradius-half: 14px;
 	--wuiplugin-bodytheme-borderradius-high: 22px;
 	--wuiplugin-bodytheme-borderradius-round: 50%;
-	--wuiplugin-bodytheme-titlefont: "SanFrancisco", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-	--wuiplugin-bodytheme-textfont: "SanFrancisco", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-	--wuiplugin-bodytheme-textweight: 300;
+	--wuiplugin-bodytheme-titlefont: -apple-system, BlinkMacSystemFont, "SanFrancisco", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--wuiplugin-bodytheme-textfont: -apple-system, BlinkMacSystemFont, "SanFrancisco", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--wuiplugin-bodytheme-textweight: 400;
 	--wuiplugin-bodytheme-textsize-xsmall: 10px;
 	--wuiplugin-bodytheme-textsize-small: 11px;
 	--wuiplugin-bodytheme-textsize-medium: 12px;
@@ -118,7 +118,7 @@
 	--wui-modal-back-textsize: 13px;
 	--wui-modal-close-bgcolor: #3c3c43;
 	--wui-modal-topbar-height: 4px;
-	--wui-modal-title-textfont: "SanFrancisco", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--wui-modal-title-textfont: -apple-system, BlinkMacSystemFont, "SanFrancisco", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
 	--wui-modal-title-textcase: none;
 	--wui-modal-title-textcolor: #000;
 	--wui-modal-title-textsize: 17px;
@@ -212,7 +212,7 @@
 
 	/* wui-menubar */
 
-	--wui-menubar-shadow: rgb(from #3c3c43 r g b / 10%) 0px 4px 12px;
+	--wui-menubar-shadow: rgb(from #3c3c43 r g b / 20%) 0px 8px 24px;
 	--wui-menubar-margin: 10px;
 	--wui-menubar-bar-borderradius: 10px;
 	--wui-menubar-bar-bordercolor: rgb(from #d1d1d6 r g b / 20%);
@@ -233,16 +233,13 @@
 	--wui-menubar-bar-button-textcolor-selected: #fff;
 	--wui-menubar-bar-button-textcolor-disabled: #c7c7cc;
 	--wui-menubar-separation-bordercolor: #d1d1d6;
-	--wui-menubar-expander-bgcolor-out: transparent;
-	--wui-menubar-expander-bgcolor-over: rgb(from #d1d1d6 r g b / 40%);
-	--wui-menubar-expander-iconsize: 16px;
-	--wui-menubar-expander-iconcolor-out: #636366;
-	--wui-menubar-expander-iconcolor-over: #000;
-	--wui-menubar-expander-expandicon-src: none;
-	--wui-menubar-expander-contracticon-src: none;
+	--wui-menubar-close-bgcolor: transparent;
+	--wui-menubar-close-iconcolor: #636366;
 	--wui-menubar-opener-iconsize: 16px;
 	--wui-menubar-opener-openicon-src: none;
-	--wui-menubar-opener-closeicon-src: none;
+	--wui-menubar-closeicon-src: none;
+	--wui-menubar-submenu-opener-openicon-src: none;
+	--wui-menubar-submenu-opener-closeicon-src: none;
 	--wui-menubar-submenu-borderradius: 10px;
 	--wui-menubar-submenu-bordercolor: #e5e5ea;
 	--wui-menubar-submenu-bgcolor: #fff;
@@ -251,7 +248,7 @@
 	--wui-menubar-submenu-button-bgcolor-over: rgb(from #d1d1d6 r g b / 40%);
 	--wui-menubar-submenu-button-bgcolor-selected: #0066cc;
 	--wui-menubar-submenu-button-bgcolor-disabled: transparent;
-	--wui-menubar-submenu-button-iconsize: 24px;
+	--wui-menubar-submenu-button-iconsize: 20px;
 	--wui-menubar-submenu-button-iconcolor-out: rgb(from #3c3c43 r g b / 70%);
 	--wui-menubar-submenu-button-iconcolor-over: #3c3c43;
 	--wui-menubar-submenu-button-iconcolor-selected: #fff;
@@ -260,7 +257,8 @@
 	--wui-menubar-submenu-button-textcolor-over: #000;
 	--wui-menubar-submenu-button-textcolor-selected: #fff;
 	--wui-menubar-submenu-button-textcolor-disabled: #c7c7cc;
-	--wui-menubar-button-textsize: 11px;
+	--wui-menubar-submenu-button-textsize: 13px;
+	--wui-menubar-button-textsize: 13px;
 	--wui-menubar-tooltip-bgcolor: #000;
 	--wui-menubar-tooltip-textcolor: #fff;
 	--wui-menubar-tooltip-textsize: 11px;
@@ -275,7 +273,7 @@
 	--wui-menubar-mobile-bar-button-height: 36px;
 	--wui-menubar-mobile-bar-button-borderradius: 9999px;
 	--wui-menubar-mobile-bar-filter: saturate(180%) blur(20px);
-	--wui-menubar-mobile-opener-closeicon-src: none;
+	--wui-menubar-mobile-submenu-button-textsize: max(16px, 15px);
 
 	/* wui-tree */
 
@@ -306,19 +304,23 @@
 	--wui-list-scroll-bgcolor-over: rgb(from #3c3c43 r g b / 70%);
 	--wui-list-textsize: 13px;
 	--wui-list-row-height: 44px;
+	--wui-list-row-leftpadding: 10px;
+	--wui-list-row-rightpadding: 0px;
 	--wui-list-row-borderwidth: 1px;
+	--wui-list-row-borderleftinset: 10px;
+	--wui-list-row-borderrightinset: 0px;
 	--wui-list-row-bordercolor-out: #e5e5ea;
 	--wui-list-row-bordercolor-over: #e5e5ea;
 	--wui-list-row-bgcolor-out: #fff;
 	--wui-list-row-bgcolor-over: #e5e5ea;
-	--wui-list-row-textcolor-out: #1d1d1f;
+	--wui-list-row-textcolor-out: rgb(from #1d1d1f r g b / 85%);
 	--wui-list-row-textcolor-over: #000;
-	--wui-list-row-textcolor-disabled: #c7c7cc;
+	--wui-list-row-textcolor-disabled: rgb(from #1d1d1f r g b / 40%);
 	--wui-list-cell-leftpadding: 0px;
 	--wui-list-cell-rightpadding: 0px;
 	--wui-list-innerrow-borderwidth: 1px;
 	--wui-list-innerrow-bordercolor: #e5e5ea;
-	--wui-list-innerrow-bgcolor: rgb(from #e5e5ea r g b / 20%);
+	--wui-list-innerrow-bgcolor: rgb(from #e5e5ea r g b / 10%);
 	--wui-list-innerrow-textcolor: rgb(from #1d1d1f r g b / 60%);
 	--wui-list-buttons-bgcolor: transparent;
 	--wui-list-button-size: 48px;
@@ -336,7 +338,7 @@
 	--wui-table-borderradius: 10px;
 	--wui-table-scroll-bgcolor-out: rgb(from #3c3c43 r g b / 40%);
 	--wui-table-scroll-bgcolor-over: rgb(from #3c3c43 r g b / 70%);
-	--wui-table-textsize: 11px;
+	--wui-table-column-textsize: 12px;
 	--wui-table-column-borderwidth: 1px;
 	--wui-table-column-bordercolor-out: rgb(from #0066cc r g b / 10%);
 	--wui-table-column-bordercolor-over: #0066cc;
@@ -360,6 +362,7 @@
 	--wui-table-column-resizer-bordercolor-over: rgb(from #0066cc r g b / 10%);
 	--wui-table-column-dragger-bordercolor-over: #636366;
 	--wui-table-column-dragger-bgcolor-drop: rgb(from #0066cc r g b / 10%);
+	--wui-table-row-textsize: 13px;
 	--wui-table-row-borderwidth: 1px;
 	--wui-table-row-bordercolor-out: #e5e5ea;
 	--wui-table-row-bordercolor-over: #e5e5ea;
@@ -372,8 +375,9 @@
 	--wui-table-row-textcolor-out: #1d1d1f;
 	--wui-table-row-textcolor-over: #000;
 	--wui-table-row-textcolor-selected: #fff;
-	--wui-table-row-textcolor-disabled: #c7c7cc;
-	--wui-table-mobile-textsize: 13px;
+	--wui-table-row-textcolor-disabled: rgb(from #1d1d1f r g b / 40%);
+	--wui-table-mobile-column-textsize: 12px;
+	--wui-table-mobile-row-textsize: 13px;
 
 	/* wui-form */
 
@@ -382,7 +386,11 @@
 	--wui-form-body-scroll-bgcolor-out: rgb(from #3c3c43 r g b / 40%);
 	--wui-form-body-scroll-bgcolor-over: rgb(from #3c3c43 r g b / 70%);
 	--wui-form-textsize: 13px;
-	--wui-form-small-textsize: 11px;
+	--wui-form-smalltextsize: 11px;
+	--wui-form-outertext-borderradius: 10px;
+	--wui-form-outertext-borderwidth: 1px;
+	--wui-form-outertext-bordercolor: #d1d1d6;
+	--wui-form-outertext-textcolor: #1d1d1f;
 	--wui-form-fieldset-bgcolor: #fff;
 	--wui-form-fieldset-borderradius: 10px;
 	--wui-form-legend-texttransform: none;
@@ -464,7 +472,7 @@
 	--wui-form-message-highlight-textcolor: #fff;
 	--wui-form-line-bordercolor: #d1d1d6;
 	--wui-form-mobile-textsize: 17px;
-	--wui-form-mobile-small-textsize: 12px;
+	--wui-form-mobile-smalltextsize: 12px;
 	--wui-form-mobile-input-height: 44px;
 	--wui-form-mobile-input-borderradius: 10px;
 	--wui-form-mobile-button-textsize: 17px;
@@ -505,8 +513,8 @@
 	--wui-selectpicker-box-option-bordercolor-out: #e5e5ea;
 	--wui-selectpicker-box-option-bordercolor-over: #e5e5ea;
 	--wui-selectpicker-box-option-bgcolor-out: transparent;
-	--wui-selectpicker-box-option-bgcolor-over: #e5e5ea;
-	--wui-selectpicker-box-option-iconsize: 24px;
+	--wui-selectpicker-box-option-bgcolor-over: rgb(from #d1d1d6 r g b / 40%);
+	--wui-selectpicker-box-option-iconsize: 20px;
 	--wui-selectpicker-box-option-iconopacity-out: 1;
 	--wui-selectpicker-box-option-iconopacity-over: 1;
 	--wui-selectpicker-box-option-iconopacity-selected: 1;
@@ -819,8 +827,8 @@
 
 	--wui-buttonbar-shadow: none;
 	--wui-buttonbar-borderradius: 9999px;
-	--wui-buttonbar-bordercolor: transparent;
-	--wui-buttonbar-borderwidth: 0px;
+	--wui-buttonbar-bordercolor: rgb(from #000 r g b / 10%);
+	--wui-buttonbar-borderwidth: 1px;
 	--wui-buttonbar-bgcolor: #e5e5ea;
 	--wui-buttonbar-padding: 2px;
 	--wui-buttonbar-button-margin: 5px;
@@ -959,15 +967,15 @@
 
 	--wuiview-datalist-header-button-width: 40px;
 	--wuiview-datalist-header-button-height: 32px;
-	--wuiview-datalist-header-remove-textcolor: #e5e5ea;
+	--wuiview-datalist-header-remove-textcolor: #d70015;
 	--wuiview-datalist-mobile-header-button-width: 34px;
 	--wuiview-datalist-mobile-header-button-height: 34px;
 }
 
 :where(.wuiplugin-bodytheme.ntapple.light) {
 	background-color: #f2f2f7;
-	font-family: "SanFrancisco", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-	font-weight: 300;
+	font-family: -apple-system, BlinkMacSystemFont, "SanFrancisco", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-weight: 400;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1036,8 +1044,7 @@
 		--wui-menubar-bar-button-bgcolor-selected: #0040dd;
 		--wui-menubar-bar-button-textcolor-out: #000;
 		--wui-menubar-separation-bordercolor: #aeaeb2;
-		--wui-menubar-expander-bgcolor-over: rgb(from #aeaeb2 r g b / 40%);
-		--wui-menubar-expander-iconcolor-out: #48484a;
+		--wui-menubar-close-iconcolor: #48484a;
 		--wui-menubar-submenu-bordercolor: #c7c7cc;
 		--wui-menubar-submenu-button-bgcolor-over: rgb(from #aeaeb2 r g b / 40%);
 		--wui-menubar-submenu-button-bgcolor-selected: #0040dd;
@@ -1047,6 +1054,7 @@
 		--wui-list-row-bordercolor-out: #c7c7cc;
 		--wui-list-row-bordercolor-over: #c7c7cc;
 		--wui-list-row-textcolor-out: #000;
+		--wui-list-row-textcolor-disabled: rgb(from #000 r g b / 40%);
 		--wui-list-innerrow-bordercolor: #c7c7cc;
 		--wui-list-innerrow-textcolor: rgb(from #000 r g b / 60%);
 		--wui-list-button-bgcolor-enabled: #0040dd;
@@ -1068,7 +1076,10 @@
 		--wui-table-row-bordercolor-disabled: #c7c7cc;
 		--wui-table-row-bgcolor-selected: #0040dd;
 		--wui-table-row-textcolor-out: #000;
+		--wui-table-row-textcolor-disabled: rgb(from #000 r g b / 40%);
 		--wui-form-header-bordercolor: #aeaeb2;
+		--wui-form-outertext-bordercolor: #aeaeb2;
+		--wui-form-outertext-textcolor: #000;
 		--wui-form-legend-textcolor: rgb(from #000 r g b / 60%);
 		--wui-form-label-textcolor-out: #000;
 		--wui-form-label-textcolor-focus: #0040dd;
@@ -1101,6 +1112,7 @@
 		--wui-selectpicker-box-bordercolor: #c7c7cc;
 		--wui-selectpicker-box-option-bordercolor-out: #c7c7cc;
 		--wui-selectpicker-box-option-bordercolor-over: #c7c7cc;
+		--wui-selectpicker-box-option-bgcolor-over: rgb(from #aeaeb2 r g b / 40%);
 		--wui-selectpicker-box-option-iconcolor-out: #000;
 		--wui-selectpicker-box-option-iconcolor-over: #0040dd;
 		--wui-selectpicker-box-option-iconcolor-selected: #0040dd;

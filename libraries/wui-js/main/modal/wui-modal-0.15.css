@@ -27,8 +27,8 @@ div.wui-modal {
 	visibility: hidden;
 	opacity: 0;
 	transition:
-		opacity var(--wui-modal-transition-delay) var(--modal-easing),
-		transform var(--wui-modal-transition-delay) var(--modal-easing);
+	opacity var(--wui-modal-transition-delay) var(--modal-easing),
+	transform var(--wui-modal-transition-delay) var(--modal-easing);
 	align-items: center;
 	justify-content: center;
 }

@@ -1,14 +1,14 @@
 /*
- * @file wui-table-0.14.js
+ * @file wui-table-0.16.js
  * @class WUITable
- * @version 0.14
+ * @version 0.16
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUITable {
 
-	static version = "0.14";
+	static version = "0.16";
 	static #defaults = {
 		selector: ".wui-table",
 		width: "auto",

@@ -526,13 +526,14 @@ class WUIMenubar {
 					button.classList.remove("selected");
 				}
 				if (runCallback) {
+					const optionData = JSON.parse(JSON.stringify(option));
 					if (option.onClick && typeof (option.onClick) === "function") {
-						option.onClick();
+						option.onClick(id, option.enabled ?? true, optionData);
 					} else if (this.onClick && typeof (this.onClick) === "function") {
-						this.onClick(id);
+						this.onClick(id, option.enabled ?? true, optionData);
 					}
 					if (selected && (typeof (option.selectable) === "undefined" || option.selectable) && this.onSelect && typeof (this.onSelect) === "function") {
-						this.onSelect(id);
+						this.onSelect(id, option.enabled ?? true, optionData);
 					}
 				}
 			}
